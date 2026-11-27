@@ -103,3 +103,35 @@ genes, where heterozygous loss-of-function constraint is uninformative, explaine
   CI excludes zero. It is not changed after this commit.
 - Production weights stay as they are in this change either way. Re-weighting the shipped model is
   a separate, reviewed decision.
+
+## Held-out result (run November 27, 2026)
+
+**Deviation:** after excluding the 29 development genes, the eligible pool yielded 33 qualifying
+variants (17 P/LP, 16 B/LB) instead of 40 under the unchanged caps. All 33 were scored, 0 failures,
+129 xAI calls, $1.03. Raw rows: `heldout-runs.jsonl`; summary: `heldout-results.json`.
+
+| Scorer | Development (n=40) | Held-out genes (n=33) |
+|---|---|---|
+| Surface, shipped weights 0.25/0.40/0.35 | 0.76 (0.59–0.92) | 0.80 (0.61–0.95) |
+| **Variant-led candidate 0.10/0.80/0.10** | 0.87 (chosen here) | **0.93 (0.82–1.00)** |
+| Variant-effect layer alone | 0.87 | 0.95 |
+| Surface without the mechanism gate | 0.73 | 0.73 |
+| AlphaMissense / REVEL / CADD alone | 0.88 / 0.89 / 0.89 | 0.95 / 0.97 / 0.82 |
+| Gene-prior layer alone (diagnostic) | 0.31 | 0.34 |
+
+**Primary comparison:** variant-led minus shipped = **+0.14 (paired bootstrap 95% CI +0.02 to
++0.28)**. The CI excludes zero, so the candidate is adopted as a recommendation under the amendment.
+
+**Reading it honestly.**
+
+1. The finding replicated on unseen genes: the gene-constraint layer is anti-predictive among
+   variants already in disease genes (0.31, 0.34), and giving it plus gene-level mouse evidence 60%
+   of the weight costs about 0.1–0.15 AUROC.
+2. The mechanism gate is the one gene-level component that helped in both sets (ungated → gated:
+   +0.03 development, +0.06 held-out), because it uses the variant's predicted direction.
+3. Re-weighted, Surface matches but does not beat the best single predictor (REVEL 0.97 held-out).
+   Its value over a raw score is the explanation (mechanism, mouse evidence, what would change the
+   call), not better ranking. Claims of superior discrimination are not supported.
+4. 73 variants is a pilot. CIs are wide, labels partly encode predictors (PP3/BP4) and frequency, and
+   nothing here is clinical validation or calibration. Production weights are unchanged in this
+   commit; adopting the variant-led weights is a separate, reviewed change.

@@ -131,6 +131,17 @@ summary = {
     },
     "medianDurationS": sorted(r["durationMs"] for r in rows)[len(rows) // 2] / 1000 if rows else None,
     "featured": runs.get(featured_vcv) if featured_vcv else None,
+    "layerAurocs": {  # exploratory diagnosis, not a pre-registered comparison
+        name: auroc([(r["layers"][name] if r["layers"][name] is not None else 0.0, r["label"] == "P")
+                     for r in rows if r["exit"] != "common" and r["layers"]])
+        for name in ("genePrior", "variantEffect", "gate", "crossSpecies")
+    },
+    "meanLayerByLabel": {
+        lab: {name: sum(r["layers"][name] or 0 for r in rows if r["label"] == lab and r["layers"])
+              / max(1, sum(1 for r in rows if r["label"] == lab and r["layers"]))
+              for name in ("genePrior", "variantEffect", "crossSpecies")}
+        for lab in ("P", "B")
+    },
     "variantLedMinusCurrent": {
         "delta": auroc([(variant_led(r), r["label"] == "P") for r in rows]) - auroc([(surface(r), r["label"] == "P") for r in rows]),
         "ci95": paired_delta(variant_led, surface),

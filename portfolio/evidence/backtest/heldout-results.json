@@ -1,0 +1,132 @@
+{
+ "n": 33,
+ "pathogenic": 17,
+ "benign": 16,
+ "frequencyExits": 0,
+ "missing": [],
+ "aurocs": [
+  {
+   "scorer": "Surface overall (pre-registered primary)",
+   "n": 33,
+   "auroc": 0.7959558823529411,
+   "ci95": [
+    0.6139705882352942,
+    0.9522058823529411
+   ]
+  },
+  {
+   "scorer": "Variant-effect layer alone",
+   "n": 33,
+   "auroc": 0.9466911764705882,
+   "ci95": [
+    0.8529411764705882,
+    1.0
+   ]
+  },
+  {
+   "scorer": "Human-only (gene prior + variant effect)",
+   "n": 33,
+   "auroc": 0.8529411764705882,
+   "ci95": [
+    0.6911764705882353,
+    0.9779411764705882
+   ]
+  },
+  {
+   "scorer": "Surface without the mechanism gate",
+   "n": 33,
+   "auroc": 0.7316176470588235,
+   "ci95": [
+    0.5404411764705882,
+    0.8933823529411765
+   ]
+  },
+  {
+   "scorer": "Variant-led weights (amendment 1 candidate)",
+   "n": 33,
+   "auroc": 0.9338235294117647,
+   "ci95": [
+    0.8235294117647058,
+    1.0
+   ]
+  },
+  {
+   "scorer": "AlphaMissense alone",
+   "n": 33,
+   "auroc": 0.9522058823529411,
+   "ci95": [
+    0.8602941176470589,
+    1.0
+   ]
+  },
+  {
+   "scorer": "REVEL alone",
+   "n": 33,
+   "auroc": 0.9742647058823529,
+   "ci95": [
+    0.9191176470588235,
+    1.0
+   ]
+  },
+  {
+   "scorer": "CADD alone",
+   "n": 33,
+   "auroc": 0.8235294117647058,
+   "ci95": [
+    0.6617647058823529,
+    0.9522058823529411
+   ]
+  }
+ ],
+ "labels": {
+  "P": {
+   "high": 6,
+   "moderate": 10,
+   "low": 1
+  },
+  "B": {
+   "high": 3,
+   "moderate": 7,
+   "low": 6
+  }
+ },
+ "sensitivity": 0.9411764705882353,
+ "specificity": 0.375,
+ "genesWithBothLabels": [
+  "BRAF",
+  "HNF4A",
+  "PTPN11",
+  "SCN1A"
+ ],
+ "meanGateByLabel": {
+  "P": 0.6470588235294118,
+  "B": 0.51875
+ },
+ "medianDurationS": 33.774,
+ "featured": null,
+ "layerAurocs": {
+  "genePrior": 0.33639705882352944,
+  "variantEffect": 0.9466911764705882,
+  "gate": 0.6194852941176471,
+  "crossSpecies": 0.5202205882352942
+ },
+ "meanLayerByLabel": {
+  "P": {
+   "genePrior": 0.6294117647058823,
+   "variantEffect": 0.9217647058823529,
+   "crossSpecies": 0.24352941176470586
+  },
+  "B": {
+   "genePrior": 0.7687499999999999,
+   "variantEffect": 0.449375,
+   "crossSpecies": 0.226875
+  }
+ },
+ "variantLedMinusCurrent": {
+  "delta": 0.1378676470588236,
+  "ci95": [
+   0.016544117647058765,
+   0.27941176470588236
+  ]
+ }
+}

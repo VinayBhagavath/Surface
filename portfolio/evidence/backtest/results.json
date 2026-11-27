@@ -198,6 +198,24 @@
   "model": "grok-4.3",
   "at": "2026-11-27T22:53:41.846Z"
  },
+ "layerAurocs": {
+  "genePrior": 0.30875,
+  "variantEffect": 0.87375,
+  "gate": 0.68625,
+  "crossSpecies": 0.64625
+ },
+ "meanLayerByLabel": {
+  "P": {
+   "genePrior": 0.599,
+   "variantEffect": 0.8400000000000001,
+   "crossSpecies": 0.2705
+  },
+  "B": {
+   "genePrior": 0.771,
+   "variantEffect": 0.406,
+   "crossSpecies": 0.14850000000000002
+  }
+ },
  "variantLedMinusCurrent": {
   "delta": 0.10750000000000004,
   "ci95": [
