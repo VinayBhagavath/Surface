@@ -110,7 +110,7 @@ function parseHit(hit: Hit | null): MyVariantParsed {
   const sigs = normSigList(clinvar);
   const { status, headline } = classifyClinvar(sigs);
 
-  const af = maxNum([gnomadGenome.af, gnomadExome.af]);
+  const af = maxNum([gnomadGenome.af, gnomadExome.af, asRecord(gnomadGenome.af).af, asRecord(gnomadExome.af).af]);
 
   const amScore = maxNum(alphaMissense.score);
   const gerpScore = maxNum(gerpPlus.rs) ?? maxNum(gerp91.score);

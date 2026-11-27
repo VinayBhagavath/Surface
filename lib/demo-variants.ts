@@ -5,7 +5,7 @@
 export type DemoVariant = {
   id: string;
   label: string;
-  variant: string; // rsID (assembly-independent input)
+  variant: string; // exact GRCh38 genomic allele
   clinicalContext: string;
   expectation: string;
 };
@@ -17,7 +17,7 @@ export const DEMO_VARIANTS: DemoVariant[] = [
     variant: "19:g.11100250T>C",
     clinicalContext: "hypercholesterolemia",
     expectation:
-      "AM 0.99 / REVEL 0.97 / CADD 29 agree deleterious; conserved; clean 1:1 ortholog; Ldlr KO ↑cholesterol p=1.8e-63 matches context; LoF gene → gate open → HIGH",
+      "Historical rsID run returned high confidence. The exact Ser allele has conflicting ClinVar classifications.",
   },
   {
     id: "cacna1c",
@@ -33,7 +33,7 @@ export const DEMO_VARIANTS: DemoVariant[] = [
     variant: "11:g.2570731C>T",
     clinicalContext: "long_qt",
     expectation:
-      "AM benign vs REVEL 0.68 vs CADD 23 disagree; no significant IMPC phenotype (found:false); conserved residue → moderate/low",
+      "The November 2026 public case had conflicting predictors and no significant IMPC knockout phenotype.",
   },
 ];
 

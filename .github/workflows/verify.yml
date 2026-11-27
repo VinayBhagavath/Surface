@@ -18,11 +18,11 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: docker compose -f tests/distributed/compose.yaml up -d rest
+      - run: docker compose -f tests/distributed/compose.yaml up -d rest-tests
       - name: Verify Redis readiness and publication invariants
         run: |
           curl --fail --retry 20 --retry-all-errors --retry-delay 1 \
-            -H 'Authorization: Bearer local-lab-only' -H 'Content-Type: application/json' \
-            -d '["PING"]' http://127.0.0.1:18079
+            -H 'Authorization: Bearer local-test-only' -H 'Content-Type: application/json' \
+            -d '["PING"]' http://127.0.0.1:18078
           SURFACE_TEST_REDIS=1 pnpm exec vitest run lib/store.test.ts
       - run: docker build -t surface:ci .

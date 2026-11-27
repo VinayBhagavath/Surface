@@ -11,6 +11,14 @@ services:
       SRH_CONNECTION_STRING: redis://redis:6379
     ports: ["127.0.0.1:18079:80"]
     depends_on: [redis]
+  rest-tests:
+    image: hiett/serverless-redis-http:0.0.10
+    environment:
+      SRH_MODE: env
+      SRH_TOKEN: local-test-only
+      SRH_CONNECTION_STRING: redis://redis:6379/2
+    ports: ["127.0.0.1:18078:80"]
+    depends_on: [redis]
   worker:
     image: surface:portfolio
     environment:

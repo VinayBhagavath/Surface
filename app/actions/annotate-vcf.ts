@@ -51,6 +51,7 @@ async function annotateOne(index: number, v: VcfVariant): Promise<AnnotatedVaria
       found: Boolean(resolved.geneSymbol),
     };
   } catch {
+    console.warn(JSON.stringify({ event: "annotation_failed" }));
     return { ...base, gene: null, consequence: null, consequenceClass: null, proteinChange: null, found: false };
   }
 }

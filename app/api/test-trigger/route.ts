@@ -57,13 +57,20 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const body = (await req.json().catch(() => ({}))) as {
+  const body = (await req.json().catch(() => null)) as {
     variant?: string;
     clinicalContext?: string;
     runId?: string;
-  };
+  } | null;
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Expected a JSON object." }, { status: 400 });
+  }
+  const key = req.headers.get("Idempotency-Key");
+  if (key !== null && body.runId !== undefined && body.runId !== key) {
+    return NextResponse.json({ error: "runId and Idempotency-Key must match." }, { status: 400 });
+  }
   const variant = body.variant ?? DEMO_VARIANTS[0].variant;
   const clinicalContext = body.clinicalContext ?? DEMO_VARIANTS[0].clinicalContext;
-  const runId = body.runId ?? crypto.randomUUID();
+  const runId = body.runId ?? key ?? crypto.randomUUID();
   return respond(runId, variant, clinicalContext);
 }

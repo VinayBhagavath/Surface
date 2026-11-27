@@ -111,3 +111,9 @@ describe("computeLayeredConfidence", () => {
     expect(r.genePrior).toBeNull();
   });
 });
+
+it("replays the same scored evidence deterministically", () => {
+  const frozen = JSON.stringify(gateClosingLike);
+  const expected = computeLayeredConfidence(JSON.parse(frozen));
+  for (let i = 0; i < 20; i++) expect(computeLayeredConfidence(JSON.parse(frozen))).toEqual(expected);
+});

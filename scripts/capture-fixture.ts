@@ -39,7 +39,7 @@ async function captureOne(d: (typeof DEMO_VARIANTS)[number]) {
   console.log("─".repeat(80));
 
   const events: RealtimeEvent[] = [];
-  const runId = `${d.id}-fixture`;
+  const runId = `${d.id}-${crypto.randomUUID()}`;
   const t0 = Date.now();
 
   const out = await runEvidencePipeline(

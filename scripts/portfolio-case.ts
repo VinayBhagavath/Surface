@@ -15,25 +15,43 @@ async function main() {
   mkdirSync(dir, { recursive: true });
   let completed = false;
   try {
-    const output = await runEvidencePipeline({ ...d, runId }, {
-      publish: async (_, e) => { events.push(e); },
-      runStep: async (stage, fn) => {
-        const t = Date.now();
-        let ok = false;
-        try {
-          const result = await fn();
-          ok = true;
-          return result;
-        } finally {
-          stages.push({ stage, ms: Date.now() - t, ok });
-        }
+    const output = await runEvidencePipeline(
+      { ...d, runId },
+      {
+        publish: async (_, e) => {
+          events.push(e);
+        },
+        runStep: async (stage, fn) => {
+          const t = Date.now();
+          let ok = false;
+          try {
+            const result = await fn();
+            ok = true;
+            return result;
+          } finally {
+            stages.push({ stage, ms: Date.now() - t, ok });
+          }
+        },
       },
-    });
-    const watcher = (await listWatch()).find(entry => entry.runId === runId);
-    writeFileSync(`${dir}/case-output.json`, JSON.stringify({ output, watcher, snapshot: await getSnapshot(runId) }, null, 2));
+    );
+    const watcher = (await listWatch()).find((entry) => entry.runId === runId);
+    writeFileSync(
+      `${dir}/case-output.json`,
+      JSON.stringify({ output, watcher, snapshot: await getSnapshot(runId) }, null, 2),
+    );
     completed = true;
   } finally {
-    writeFileSync(`${dir}/case-run.json`, JSON.stringify({ runId, started: new Date(started), completed, durationMs: Date.now() - started, stages, events }, null, 2));
+    writeFileSync(
+      `${dir}/case-run.json`,
+      JSON.stringify(
+        { runId, started: new Date(started), completed, durationMs: Date.now() - started, stages, events },
+        null,
+        2,
+      ),
+    );
   }
 }
-main().catch(() => { console.error("Case run failed. Inspect the final stage in case-run.json."); process.exitCode = 1; });
+main().catch(() => {
+  console.error("Case run failed. Inspect the final stage in case-run.json.");
+  process.exitCode = 1;
+});

@@ -3,7 +3,7 @@
 // Pure + dependency-free so it runs the same in the browser (intake) and in
 // tests. Extracts CHROM/POS/ID/REF/ALT/GT for every record, derives zygosity
 // from the genotype, and produces the identifier we hand to Ensembl VEP (the
-// rsID when present, otherwise genomic HGVS). Returns structured diagnostics
+// GRCh38 SNV allele when available, otherwise the supplied identifier). Returns structured diagnostics
 // instead of throwing, so the UI can show a specific, friendly error.
 
 export type Zygosity = "heterozygous" | "homozygous" | "hemizygous" | "unknown";
@@ -13,11 +13,11 @@ export type VcfVariant = {
   pos: number;
   id: string | null; // rsID when present (not ".")
   ref: string;
-  alt: string; // first ALT allele
+  alt: string; // the selected alternate allele
   filter: string | null;
   gt: string | null;
   zygosity: Zygosity;
-  /** Identifier handed to the pipeline / Ensembl VEP: rsID, else genomic HGVS. */
+  /** Identifier handed to the pipeline / Ensembl VEP: exact GRCh38 SNV, else rsID or genomic HGVS. */
   query: string;
 };
 
@@ -105,7 +105,7 @@ export function parseVcf(text: string): VcfParse {
     }
 
     const id = idCol && idCol !== "." ? idCol.split(";")[0] : null;
-    const alt = altCol.split(",")[0];
+    const alternates = altCol.split(",");
 
     // GT from FORMAT/SAMPLE columns (8 = FORMAT, 9 = first sample), if present.
     let gt: string | null = null;
@@ -115,19 +115,16 @@ export function parseVcf(text: string): VcfParse {
       if (gtIdx >= 0) gt = cols[9].split(":")[gtIdx] ?? null;
     }
 
-    variants.push({
-      chrom,
-      pos,
-      id,
-      ref,
-      alt,
-      filter,
-      gt,
-      zygosity: zygosityFromGt(gt),
-      query: /^([ACGT])$/i.test(ref) && /^[ACGT]$/i.test(alt) && reference?.match(/GRCh38|hg38/i)
-        ? genomicHgvs(chrom, pos, ref, alt)
-        : id ?? genomicHgvs(chrom, pos, ref, alt),
-    });
+    const called = new Set((gt ?? "").split(/[|/]/).filter(n => /^\d+$/.test(n)).map(Number));
+    for (const [i, alt] of alternates.entries()) {
+      if (alternates.length > 1 && called.size && !called.has(i + 1)) continue;
+      const exactSnv = /^[ACGT]$/i.test(ref) && /^[ACGT]$/i.test(alt) && /GRCh38|hg38/i.test(reference ?? "");
+      variants.push({
+        chrom, pos, id, ref, alt, filter, gt,
+        zygosity: zygosityFromGt(gt),
+        query: exactSnv ? genomicHgvs(chrom, pos, ref, alt) : id ?? genomicHgvs(chrom, pos, ref, alt),
+      });
+    }
   }
 
   if (variants.length === 0) {

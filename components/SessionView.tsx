@@ -28,6 +28,7 @@ import {
   VolumeX,
 } from "lucide-react";
 
+import type { EvidenceCard } from "@/lib/types";
 import { useEvidenceRun } from "@/lib/useEvidenceRun";
 import { parseSequenceContext } from "@/lib/sequence";
 import { type PatientSummary } from "@/lib/patient-summary";
@@ -89,10 +90,31 @@ export function SessionView({
   clinicalContext?: string;
   gene?: string;
 }) {
-  const { fragments, pipeline, narrations, complete: streamedComplete } = useEvidenceRun(runId, { source: "live" });
+  const live = useEvidenceRun(runId, { source: "live" });
 
   const [terminal, setTerminal] = React.useState<"completed" | "failed" | null>(null);
-  const complete = streamedComplete || terminal === "completed";
+  const complete = live.complete || terminal === "completed";
+  const [card, setCard] = React.useState<EvidenceCard | null>(null);
+  const fragments = card?.fragments ?? live.fragments;
+  const pipeline = card?.pipeline ?? live.pipeline;
+  const narrations = live.narrations;
+  React.useEffect(() => {
+    if (!complete) return;
+    const abort = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    async function restore() {
+      try {
+        const res = await fetch(`/api/brief/${encodeURIComponent(runId)}`, { signal: abort.signal });
+        if (!res.ok) throw new Error("Brief unavailable");
+        const { evidenceCard } = await res.json();
+        if (!abort.signal.aborted) setCard(evidenceCard);
+      } catch {
+        if (!abort.signal.aborted) timer = setTimeout(restore, 5000);
+      }
+    }
+    void restore();
+    return () => { abort.abort(); clearTimeout(timer); };
+  }, [complete, runId]);
   React.useEffect(() => {
     if (complete || terminal) return;
     const abort = new AbortController();
@@ -133,7 +155,7 @@ export function SessionView({
   const [introDone, setIntroDone] = React.useState(false);
   const onIntroDone = React.useCallback(() => setIntroDone(true), []);
   const vepUnDrawable = Boolean(liveVep) && !seqCtx;
-  const showIntro = !introDone && !(complete && !seqCtx) && !vepUnDrawable;
+  const showIntro = !introDone && !complete && !vepUnDrawable && (Boolean(liveVep) || !fragments.length);
 
   // ── agent thinking voice (Grok TTS, optional, fails silent) ────────────────
   const {
@@ -328,7 +350,7 @@ export function SessionView({
                 );
               })}
             </div>
-          ) : (
+          ) : complete ? null : (
             <div className="flex items-center gap-3 rounded-xl border border-dashed bg-card/50 p-4 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" /> Connecting to the live agent…
             </div>
@@ -341,6 +363,14 @@ export function SessionView({
             ))}
           </ul>
 
+          {fragments.length > 0 && (
+            <details className="rounded-xl border bg-card p-4">
+              <summary className="cursor-pointer text-sm font-medium">Evidence sources ({fragments.length})</summary>
+              <ol className="mt-3 space-y-2 text-sm text-muted-foreground">
+                {fragments.map(f => <li key={f.id}>{f.summary}</li>)}
+              </ol>
+            </details>
+          )}
           <p className="px-1 text-[0.7rem] text-muted-foreground">
             The agent narrates each step in plain language; turn on the voice to hear it think aloud.
           </p>

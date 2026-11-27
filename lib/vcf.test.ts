@@ -77,3 +77,9 @@ describe("genomicHgvs", () => {
     expect(genomicHgvs("chr17", 7674220, "C", "T")).toBe("17:g.7674220C>T");
   });
 });
+
+it("uses the called ALT at a multiallelic GRCh38 position", () => {
+  const input = VCF.replace("G\tA\t100", "G\tA,T\t100").replace("0/1:40", "0/2:40");
+  const parsed = parseVcf(input);
+  expect(parsed.ok && parsed.variants[0].query).toBe("17:g.43093464G>T");
+});

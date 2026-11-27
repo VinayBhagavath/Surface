@@ -100,7 +100,7 @@ Resources:
       Cpu: '512'
       Memory: '1024'
       NetworkMode: awsvpc
-      RuntimePlatform: {CpuArchitecture: X86_64, OperatingSystemFamily: LINUX}
+      RuntimePlatform: {CpuArchitecture: ARM64, OperatingSystemFamily: LINUX}
       RequiresCompatibilities: [FARGATE]
       ExecutionRoleArn: !GetAtt Role.Arn
       ContainerDefinitions:
