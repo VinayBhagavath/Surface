@@ -1,6 +1,8 @@
 """Select a label-blinded backtest cohort from the ClinGen Evidence Repository export.
 
-Usage: python3 -I scripts/backtest/build_cohort.py <erepo.tabbed.txt> [out.json]
+Usage: python3 -I scripts/backtest/build_cohort.py <erepo.tabbed.txt> [out.json] [seed] [exclude.json]
+A held-out cohort passes a new seed and the development cohort: its genes and its featured
+variant are excluded, so no gene appears in both sets.
 
 Inclusion (decided before any Surface run, see docs/BACKTEST.md):
   * ClinGen VCEP assertion P/LP or B/LB, not retracted, GRCh38 SNV, missense.
@@ -89,6 +91,11 @@ def history(vcv):
 
 def main():
     src, out = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "portfolio/evidence/backtest/cohort.json")
+    seed = int(sys.argv[3]) if len(sys.argv) > 3 else SEED
+    excluded_genes = set()
+    if len(sys.argv) > 4:
+        dev = json.load(open(sys.argv[4]))
+        excluded_genes = {v["gene"] for v in dev["variants"]} | {dev["featured"]["gene"]}
     pool, featured = [], None
     for r in csv.DictReader(open(src), delimiter="\t"):
         m, g = MISSENSE.search(r["#Variation"]), G38.search(r["HGVS Expressions"])
@@ -108,9 +115,11 @@ def main():
         }
         if row["vcv"] == FEATURED:
             featured = row
-        else:
+        elif row["gene"] not in excluded_genes:
             pool.append(row)
-    random.Random(SEED).shuffle(pool)
+    if excluded_genes:
+        featured = None
+    random.Random(seed).shuffle(pool)
     chosen, per_gene, per_panel, checked = [], {}, {}, 0
     want = {"P": PER_DIRECTION, "B": PER_DIRECTION}
 
@@ -141,7 +150,7 @@ def main():
     featured_ok = qualifies(featured) if featured else None
     json.dump({
         "source": "ClinGen Evidence Repository export (erepo.tabbed.txt), downloaded 2026-11-27",
-        "seed": SEED, "eligiblePool": len(pool), "historyChecked": checked,
+        "seed": seed, "excludedGenes": sorted(excluded_genes), "eligiblePool": len(pool), "historyChecked": checked,
         "featured": {**featured, "historicallyUncertain": featured_ok} if featured else None,
         "variants": chosen,
     }, open(out, "w"), indent=1)

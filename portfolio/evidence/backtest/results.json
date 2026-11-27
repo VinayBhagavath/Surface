@@ -1,0 +1,208 @@
+{
+ "n": 40,
+ "pathogenic": 20,
+ "benign": 20,
+ "frequencyExits": 0,
+ "missing": [],
+ "aurocs": [
+  {
+   "scorer": "Surface overall (pre-registered primary)",
+   "n": 40,
+   "auroc": 0.7625,
+   "ci95": [
+    0.595,
+    0.9175
+   ]
+  },
+  {
+   "scorer": "Variant-effect layer alone",
+   "n": 40,
+   "auroc": 0.87375,
+   "ci95": [
+    0.75,
+    0.975
+   ]
+  },
+  {
+   "scorer": "Human-only (gene prior + variant effect)",
+   "n": 40,
+   "auroc": 0.765,
+   "ci95": [
+    0.605,
+    0.9125
+   ]
+  },
+  {
+   "scorer": "Surface without the mechanism gate",
+   "n": 40,
+   "auroc": 0.7275,
+   "ci95": [
+    0.5675,
+    0.885
+   ]
+  },
+  {
+   "scorer": "Variant-led weights (amendment 1 candidate)",
+   "n": 40,
+   "auroc": 0.87,
+   "ci95": [
+    0.7475,
+    0.9675
+   ]
+  },
+  {
+   "scorer": "AlphaMissense alone",
+   "n": 40,
+   "auroc": 0.8825,
+   "ci95": [
+    0.7675,
+    0.97
+   ]
+  },
+  {
+   "scorer": "REVEL alone",
+   "n": 40,
+   "auroc": 0.8925,
+   "ci95": [
+    0.77,
+    0.9875
+   ]
+  },
+  {
+   "scorer": "CADD alone",
+   "n": 40,
+   "auroc": 0.89375,
+   "ci95": [
+    0.78,
+    0.9775
+   ]
+  }
+ ],
+ "labels": {
+  "P": {
+   "high": 8,
+   "moderate": 8,
+   "low": 4
+  },
+  "B": {
+   "high": 1,
+   "moderate": 8,
+   "low": 11
+  }
+ },
+ "sensitivity": 0.8,
+ "specificity": 0.55,
+ "genesWithBothLabels": [
+  "ATM",
+  "GCK",
+  "HNF1A",
+  "TP53"
+ ],
+ "meanGateByLabel": {
+  "P": 0.6675,
+  "B": 0.45499999999999996
+ },
+ "medianDurationS": 27.756,
+ "featured": {
+  "vcv": "197094",
+  "gene": "SGCA",
+  "name": "NM_000023.4(SGCA):c.320C>T (p.Ala107Val)",
+  "label": "P",
+  "context": "neuromuscular",
+  "exit": "scored",
+  "score": 0.32,
+  "overall": "low",
+  "layers": {
+   "genePrior": 0.3,
+   "variantEffect": 0.55,
+   "gate": 0.7,
+   "crossSpecies": 0.07
+  },
+  "predictors": {
+   "alphamissense": 0.4674,
+   "revel": 0.864,
+   "cadd": 24.1,
+   "gnomadAf": 0.000286301
+  },
+  "grok": {
+   "predictor": {
+    "headlinePredictor": "AlphaMissense",
+    "headlineValue": "0.4674 (ambiguous)",
+    "direction": "uncertain",
+    "agreement": "disagree",
+    "disagreementNote": "AlphaMissense ambiguous while REVEL 0.864, CADD 24.1, SIFT D and PolyPhen D all indicate deleterious",
+    "conservationSupport": "supports",
+    "interpretation": "AlphaMissense labels this SGCA missense variant ambiguous despite strong conservation and concordant deleterious calls from REVEL, CADD, SIFT and PolyPhen."
+   },
+   "gate": {
+    "gate": 0.7,
+    "mouseInformative": true,
+    "reason": "SGCA's documented LoF mechanism indicates mouse knockouts are reasonably informative for modeling this missense variant despite uncertain predictors."
+   },
+   "crossSpecies": {
+    "verdict": "insufficient",
+    "crossSpeciesStrength": "low",
+    "lethalityHandled": false,
+    "narration": "No IMPC mouse phenotype fragments or Monarch similarity data were available for SGCA, preventing any cross-species phenotype comparison despite the neuromuscular clinical context.",
+    "relevanceById": {}
+   },
+   "mechanismResearched": true
+  },
+  "stages": [
+   {
+    "stage": "step0-vep",
+    "ms": 1238
+   },
+   {
+    "stage": "step1-constraint",
+    "ms": 79
+   },
+   {
+    "stage": "step2-myvariant",
+    "ms": 88
+   },
+   {
+    "stage": "step2-conservation",
+    "ms": 925
+   },
+   {
+    "stage": "grok-predictor",
+    "ms": 5167
+   },
+   {
+    "stage": "grok-mech-research",
+    "ms": 4441
+   },
+   {
+    "stage": "grok-gate",
+    "ms": 11902
+   },
+   {
+    "stage": "step4-diopt",
+    "ms": 2598
+   },
+   {
+    "stage": "step4-impc",
+    "ms": 432
+   },
+   {
+    "stage": "step4-monarch",
+    "ms": 0
+   },
+   {
+    "stage": "grok-crossspecies",
+    "ms": 4280
+   }
+  ],
+  "durationMs": 31071,
+  "model": "grok-4.3",
+  "at": "2026-11-27T22:53:41.846Z"
+ },
+ "variantLedMinusCurrent": {
+  "delta": 0.10750000000000004,
+  "ci95": [
+   0.020000000000000018,
+   0.20500000000000007
+  ]
+ }
+}

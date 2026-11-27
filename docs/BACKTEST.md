@@ -64,3 +64,42 @@ is partly built into the labels. This is a label-blinded backtest, not a time-fr
 - **Labels:** high/moderate versus low against P/LP versus B/LB.
 - No success threshold is forced. With 40 variants the CI is wide: this is a pilot measurement,
   not clinical validation, and the score is not calibrated for clinical use.
+
+## Development result (run November 27, 2026)
+
+All 40 cohort variants and the featured case were scored (0 failures, 155 xAI calls, $1.12 by the
+API's reported cost). `portfolio/evidence/backtest/results.json` holds the numbers below.
+
+| Scorer | AUROC (95% bootstrap CI) |
+|---|---|
+| **Surface overall (pre-registered primary)** | **0.76 (0.59–0.92)** |
+| Variant-effect layer alone | 0.87 (0.75–0.97) |
+| Human-only (gene prior + variant effect) | 0.77 (0.60–0.91) |
+| Surface without the mechanism gate | 0.73 (0.57–0.89) |
+| AlphaMissense / REVEL / CADD alone | 0.88 / 0.89 / 0.89 |
+
+Labels: 16/20 later-P/LP scored moderate or high; 11/20 later-B/LB scored low. The featured SGCA
+p.Ala107Val case scored **0.32 (low)**: AlphaMissense 0.47 was ambiguous, REVEL 0.86 supported
+damage, and gnomAD constraint gave a low gene prior (0.30). Surface did not anticipate the panel's
+likely pathogenic call.
+
+**Diagnosis (exploratory, development set only).** The gene-prior layer alone had AUROC 0.31:
+later-benign variants sat in *more* constrained genes (mean 0.77 versus 0.60). Every cohort variant
+is already in an established disease gene, so gene-level evidence (gene constraint, and the
+gene-dominated cross-species layer, AUROC 0.65) cannot separate variants within a gene, and with
+60% of the weight it dilutes the variant-level signal. Neutralizing the gene prior for recessive
+genes, where heterozygous loss-of-function constraint is uninformative, explained little
+(0.76 → 0.79). The mechanism gate helped slightly (0.73 ungated → 0.76).
+
+## Amendment 1: held-out test of a variant-led weighting (frozen before the held-out run)
+
+- **Candidate, chosen on the development set:** overall = 0.10 gene prior + 0.80 variant effect +
+  0.10 gated cross-species (development AUROC 0.87; +0.11 over the current weights, paired bootstrap
+  95% CI +0.02 to +0.21). Thresholds and every other part of the pipeline are unchanged.
+- **Held-out cohort:** the same builder and inclusion rules with seed 20261128, excluding every
+  gene in the development cohort (and SGCA), 20 P/LP + 20 B/LB.
+- **Held-out primary comparison:** AUROC of the candidate minus AUROC of the current weights, with
+  a stratified paired bootstrap 95% CI. The candidate is adopted as a recommendation only if the
+  CI excludes zero. It is not changed after this commit.
+- Production weights stay as they are in this change either way. Re-weighting the shipped model is
+  a separate, reviewed decision.
