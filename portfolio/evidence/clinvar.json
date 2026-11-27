@@ -1,0 +1,457 @@
+[
+  {
+    "uid": "1404542",
+    "accession_version": "VCV001404542.11",
+    "title": "NM_000218.3(KCNQ1):c.581C>T (p.Ala194Val)",
+    "germline_classification": {
+      "description": "Uncertain significance",
+      "last_evaluated": "2025/11/24 00:00",
+      "review_status": "criteria provided, multiple submitters, no conflicts",
+      "fda_recognized_database": "",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN230736"
+            }
+          ],
+          "trait_name": "Cardiovascular phenotype"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0023976"
+            },
+            {
+              "db_source": "MeSH",
+              "db_id": "D008133"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0002442"
+            }
+          ],
+          "trait_name": "Long QT syndrome"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "1405303",
+        "variation_xrefs": [
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA379130023"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "2133727494"
+          }
+        ],
+        "variation_name": "NM_000218.3(KCNQ1):c.581C>T (p.Ala194Val)",
+        "cdna_change": "c.581C>T",
+        "aliases": [],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "11",
+            "band": "11p15.5",
+            "start": "2570731",
+            "stop": "2570731",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "2570731",
+            "display_stop": "2570731",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "11",
+            "band": "11p15.5",
+            "start": "2591961",
+            "stop": "2591961",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "2591961",
+            "display_stop": "2591961",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000011.10:2570730:C:T",
+        "common_name": ""
+      }
+    ]
+  },
+  {
+    "uid": "929013",
+    "accession_version": "VCV000929013.6",
+    "title": "NM_000527.5(LDLR):c.95T>C (p.Phe32Ser)",
+    "germline_classification": {
+      "description": "Conflicting classifications of pathogenicity",
+      "last_evaluated": "2026/02/02 00:00",
+      "review_status": "criteria provided, conflicting classifications",
+      "fda_recognized_database": "",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0020445"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0005439"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "PS143890"
+            }
+          ],
+          "trait_name": "Familial hypercholesterolemia"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "391665"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0745103"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0007750"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "143890"
+            }
+          ],
+          "trait_name": "Hypercholesterolemia, familial, 1"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN230736"
+            }
+          ],
+          "trait_name": "Cardiovascular phenotype"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN169374"
+            }
+          ],
+          "trait_name": "not specified"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "917286",
+        "variation_xrefs": [
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA305295205"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "879254403"
+          }
+        ],
+        "variation_name": "NM_000527.5(LDLR):c.95T>C (p.Phe32Ser)",
+        "cdna_change": "c.95T>C",
+        "aliases": [],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "19",
+            "band": "19p13.2",
+            "start": "11100250",
+            "stop": "11100250",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "11100250",
+            "display_stop": "11100250",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "19",
+            "band": "19p13.2",
+            "start": "11210926",
+            "stop": "11210926",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "11210926",
+            "display_stop": "11210926",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000019.10:11100249:T:C",
+        "common_name": ""
+      }
+    ]
+  },
+  {
+    "uid": "862628",
+    "accession_version": "VCV000862628.12",
+    "title": "NM_000719.7(CACNA1C):c.1522C>T (p.Arg508Trp)",
+    "germline_classification": {
+      "description": "Uncertain significance",
+      "last_evaluated": "2025/05/04 00:00",
+      "review_status": "criteria provided, multiple submitters, no conflicts",
+      "fda_recognized_database": "",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "CN230736"
+            }
+          ],
+          "trait_name": "Cardiovascular phenotype"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C3661900"
+            }
+          ],
+          "trait_name": "not provided"
+        },
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "MedGen",
+              "db_id": "C0023976"
+            },
+            {
+              "db_source": "MeSH",
+              "db_id": "D008133"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0002442"
+            }
+          ],
+          "trait_name": "Long QT syndrome"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "839814",
+        "variation_xrefs": [
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA6388809"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "776805699"
+          }
+        ],
+        "variation_name": "NM_000719.7(CACNA1C):c.1522C>T (p.Arg508Trp)",
+        "cdna_change": "c.1522C>T",
+        "aliases": [],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "12",
+            "band": "12p13.33",
+            "start": "2566435",
+            "stop": "2566435",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "2566435",
+            "display_stop": "2566435",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "12",
+            "band": "12p13.33",
+            "start": "2675601",
+            "stop": "2675601",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "2675601",
+            "display_stop": "2675601",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [
+          {
+            "source": "Trans-Omics for Precision Medicine (TOPMed)",
+            "value": "0.00000",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD)",
+            "value": "0.00001",
+            "minor_allele": ""
+          },
+          {
+            "source": "Exome Aggregation Consortium (ExAC)",
+            "value": "0.00002",
+            "minor_allele": ""
+          },
+          {
+            "source": "The Genome Aggregation Database (gnomAD), exomes",
+            "value": "0.00002",
+            "minor_allele": ""
+          }
+        ],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000012.12:2566434:C:T",
+        "common_name": ""
+      }
+    ]
+  },
+  {
+    "uid": "251016",
+    "accession_version": "VCV000251016.1",
+    "title": "NM_000527.5(LDLR):c.95T>G (p.Phe32Cys)",
+    "germline_classification": {
+      "description": "Likely pathogenic",
+      "last_evaluated": "2016/03/25 00:00",
+      "review_status": "criteria provided, single submitter",
+      "fda_recognized_database": "",
+      "trait_set": [
+        {
+          "trait_xrefs": [
+            {
+              "db_source": "Orphanet",
+              "db_id": "391665"
+            },
+            {
+              "db_source": "MedGen",
+              "db_id": "C0745103"
+            },
+            {
+              "db_source": "MONDO",
+              "db_id": "MONDO:0007750"
+            },
+            {
+              "db_source": "OMIM",
+              "db_id": "143890"
+            }
+          ],
+          "trait_name": "Hypercholesterolemia, familial, 1"
+        }
+      ]
+    },
+    "variation_set": [
+      {
+        "measure_id": "245371",
+        "variation_xrefs": [
+          {
+            "db_source": "ClinGen",
+            "db_id": "CA10584750"
+          },
+          {
+            "db_source": "LDLR-LOVD, British Heart Foundation",
+            "db_id": "LDLR_000462"
+          },
+          {
+            "db_source": "dbSNP",
+            "db_id": "879254403"
+          }
+        ],
+        "variation_name": "NM_000527.5(LDLR):c.95T>G (p.Phe32Cys)",
+        "cdna_change": "c.95T>G",
+        "aliases": [],
+        "variation_loc": [
+          {
+            "status": "current",
+            "assembly_name": "GRCh38",
+            "chr": "19",
+            "band": "19p13.2",
+            "start": "11100250",
+            "stop": "11100250",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "11100250",
+            "display_stop": "11100250",
+            "assembly_acc_ver": "GCF_000001405.38",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          },
+          {
+            "status": "previous",
+            "assembly_name": "GRCh37",
+            "chr": "19",
+            "band": "19p13.2",
+            "start": "11210926",
+            "stop": "11210926",
+            "inner_start": "",
+            "inner_stop": "",
+            "outer_start": "",
+            "outer_stop": "",
+            "display_start": "11210926",
+            "display_stop": "11210926",
+            "assembly_acc_ver": "GCF_000001405.25",
+            "annotation_release": "",
+            "alt": "",
+            "ref": ""
+          }
+        ],
+        "allele_freq_set": [],
+        "variant_type": "single nucleotide variant",
+        "canonical_spdi": "NC_000019.10:11100249:T:G",
+        "common_name": ""
+      }
+    ]
+  }
+]

@@ -5,7 +5,7 @@
 // render them as separate cards. Also returns a structured `parsed` object the
 // pipeline uses for the early-exit decision and the variant-effect layer.
 
-import { fetchJson, qs } from "@/lib/http";
+import { fetchJson, HttpError, qs } from "@/lib/http";
 import type { EvidenceFragment } from "@/lib/types";
 import { asArray, firstStr, maxNum, nowIso } from "@/lib/connectors/variant";
 
@@ -67,6 +67,9 @@ function classifyClinvar(sigs: string[]): { status: ClinvarStatus; headline: str
   const hasBenign = lc.some((s) => s.includes("benign") && !s.includes("likely"));
   const hasLikelyBenign = lc.some((s) => s.includes("likely benign"));
 
+  if (lc.some((s) => s.includes("conflict")) || ((hasPath || hasLikelyPath) && (hasBenign || hasLikelyBenign))) {
+    return { status: "conflicting", headline: "Conflicting classifications" };
+  }
   const definitive = hasPath || hasLikelyPath || hasBenign || hasLikelyBenign;
   if (hasUncertain && definitive) return { status: "conflicting", headline: "Uncertain significance (conflicting submissions)" };
   if (hasUncertain) return { status: "vus", headline: "Uncertain significance" };
@@ -154,11 +157,24 @@ export async function myvariant(input: {
 }): Promise<{ fragments: EvidenceFragment[]; parsed: MyVariantParsed }> {
   const fields =
     "clinvar,dbnsfp,cadd.phred,gnomad_genome.af,gnomad_exome.af,dbsnp.rsid,spliceai";
-  const q = input.rsId ? `dbsnp.rsid:${input.rsId}` : input.variant;
-  const url = `${MYVARIANT}/query${qs({ q, fields, size: 1 })}`;
-
-  const resp = await fetchJson<{ hits?: Hit[] }>(url, { timeoutMs: 25_000 });
-  const hit = resp.hits?.[0] ?? null;
+  // Uploaded GRCh38 SNVs carry the actual alternate allele through every recheck.
+  const snv = /^(?:chr)?([0-9XYM]+):g\.(\d+[ACGT]>[ACGT])$/i.exec(input.variant);
+  let hit: Hit | null;
+  if (snv) {
+    const id = `chr${snv[1]}:g.${snv[2]}`;
+    const url = `${MYVARIANT}/variant/${encodeURIComponent(id)}${qs({ assembly: "hg38", fields })}`;
+    try {
+      hit = await fetchJson<Hit>(url, { timeoutMs: 25_000 });
+    } catch (error) {
+      if (!(error instanceof HttpError && error.status === 404)) throw error;
+      hit = null;
+    }
+  } else {
+    const q = input.rsId ? `dbsnp.rsid:${input.rsId}` : input.variant;
+    const resp = await fetchJson<{ hits?: Hit[] }>(`${MYVARIANT}/query${qs({ q, fields, size: 2 })}`);
+    if ((resp.hits?.length ?? 0) > 1) throw new Error("Ambiguous variant. Supply allele-specific genomic HGVS.");
+    hit = resp.hits?.[0] ?? null;
+  }
   const parsed = parseHit(hit);
   const t = nowIso();
 
@@ -184,7 +200,7 @@ export async function myvariant(input: {
   // ── Fragment 2: gnomAD population frequency ──────────────────────────────
   const freqDesc =
     parsed.gnomadAf === null
-      ? "not observed in population databases"
+      ? "unavailable in this response"
       : parsed.gnomadCommon
         ? `${parsed.gnomadAf.toExponential(2)} (COMMON — too frequent for a highly penetrant disorder)`
         : `${parsed.gnomadAf.toExponential(2)} (rare)`;
@@ -193,7 +209,7 @@ export async function myvariant(input: {
     source: "myvariant",
     step: 2,
     queryTime: t,
-    found: true, // a real query ran; absence is itself a meaningful result
+    found: parsed.gnomadAf !== null,
     summary: `gnomAD: allele frequency ${freqDesc}`,
     relevance: parsed.gnomadCommon ? "high" : "medium",
     raw: { af: parsed.gnomadAf, common: parsed.gnomadCommon },

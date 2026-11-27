@@ -124,7 +124,9 @@ export function parseVcf(text: string): VcfParse {
       filter,
       gt,
       zygosity: zygosityFromGt(gt),
-      query: id ?? genomicHgvs(chrom, pos, ref, alt),
+      query: /^([ACGT])$/i.test(ref) && /^[ACGT]$/i.test(alt) && reference?.match(/GRCh38|hg38/i)
+        ? genomicHgvs(chrom, pos, ref, alt)
+        : id ?? genomicHgvs(chrom, pos, ref, alt),
     });
   }
 

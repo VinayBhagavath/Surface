@@ -21,7 +21,7 @@ describe("parseVcf", () => {
     const [a, b] = r.variants;
     expect(a).toMatchObject({ chrom: "chr17", pos: 43093464, id: "rs80357064", ref: "G", alt: "A" });
     expect(a.zygosity).toBe("heterozygous");
-    expect(a.query).toBe("rs80357064"); // rsID preferred
+    expect(a.query).toBe("17:g.43093464G>A"); // preserve the alternate allele
     expect(b.zygosity).toBe("homozygous");
   });
 
