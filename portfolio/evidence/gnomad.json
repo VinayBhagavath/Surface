@@ -1,0 +1,6 @@
+{
+  "retrieved": "2026-11-27",
+  "source": "https://gnomad.broadinstitute.org/api",
+  "query": "{ variant(variantId: \"11-2570731-C-T\", dataset: gnomad_r4) { variant_id exome { ac an af } genome { ac an af } } }",
+  "response": {"data":{"variant":{"variant_id":"11-2570731-C-T","exome":{"ac":0,"an":1459402,"af":0},"genome":null}}}
+}

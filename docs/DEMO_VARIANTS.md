@@ -1,5 +1,8 @@
 # Demo Variants
 
+
+Historical demo observations. The November 2026 allele audit and live replacement case are in [CASE_STUDY.md](CASE_STUDY.md). The LDLR rsID below includes two distinct alleles.
+
 Three **real** ClinVar VUS, chosen empirically so their LIVE data exercises every
 path of the pipeline. Defined in [`lib/demo-variants.ts`](../lib/demo-variants.ts).
 Outcomes below were produced by an actual `npm run capture` run (live APIs + Grok).

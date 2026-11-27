@@ -1,0 +1,1080 @@
+{
+  "runId": "fa51d85f-1e66-4265-9b16-2967ae57dde9",
+  "durationMs": 116150,
+  "output": {
+    "evidenceCard": {
+      "runId": "fa51d85f-1e66-4265-9b16-2967ae57dde9",
+      "variant": "11:g.2570731C>T",
+      "geneSymbol": "KCNQ1",
+      "clinicalContext": "long_qt",
+      "fragments": [
+        {
+          "found": true,
+          "id": "step0-ensembl-vep",
+          "queryTime": "2026-11-27T21:30:39.281Z",
+          "raw": {
+            "most_severe_consequence": "missense_variant",
+            "resolved": {
+              "alleleString": "C/T",
+              "chrom": "11",
+              "consequenceClass": "missense",
+              "geneId": "ENSG00000053918",
+              "geneSymbol": "KCNQ1",
+              "input": "11:g.2570731C>T",
+              "mostSevereConsequence": "missense_variant",
+              "pos": 2570731,
+              "proteinChange": "p.Ala194Val",
+              "rsId": "rs2133727494"
+            },
+            "transcript": {
+              "amino_acids": "A/V",
+              "biotype": "protein_coding",
+              "canonical": 1,
+              "cdna_end": 672,
+              "cdna_start": 672,
+              "cds_end": 581,
+              "cds_start": 581,
+              "codons": "gCc/gTc",
+              "consequence_terms": [
+                "missense_variant"
+              ],
+              "gene_id": "ENSG00000053918",
+              "gene_symbol": "KCNQ1",
+              "gene_symbol_source": "HGNC",
+              "hgnc_id": "HGNC:6294",
+              "hgvsc": "ENST00000155840.12:c.581C>T",
+              "hgvsp": "ENSP00000155840.2:p.Ala194Val",
+              "impact": "MODERATE",
+              "mane": [
+                "MANE_Select"
+              ],
+              "mane_select": "NM_000218.3",
+              "polyphen_prediction": "possibly_damaging",
+              "polyphen_score": 0.814,
+              "protein_end": 194,
+              "protein_start": 194,
+              "sift_prediction": "deleterious_low_confidence",
+              "sift_score": 0.01,
+              "strand": 1,
+              "transcript_id": "ENST00000155840",
+              "variant_allele": "T"
+            }
+          },
+          "source": "ensembl_vep",
+          "step": 0,
+          "summary": "Ensembl VEP: missense variant in KCNQ1 (p.Ala194Val) — GRCh38 11:2570731"
+        },
+        {
+          "found": true,
+          "id": "step1-gnomad-constraint",
+          "queryTime": "2026-11-27T21:30:40.010Z",
+          "raw": {
+            "assembly": "GRCh38 (gnomAD v4)",
+            "constraint": {
+              "exp_lof": 72.35160388370907,
+              "lof_z": 2.3289339137135165,
+              "mis_z": 2.151575996248634,
+              "obs_lof": 49,
+              "oe_lof": 0.6772482898756167,
+              "oe_lof_upper": 0.8592906496161417,
+              "oe_mis": 0.8358986044073895,
+              "pli": 1.9271768881606833e-11,
+              "syn_z": -1.0970338510727686
+            },
+            "geneId": "ENSG00000053918",
+            "loeuf": 0.8592906496161417,
+            "misZ": 2.151575996248634,
+            "pli": 1.9271768881606833e-11
+          },
+          "source": "gnomad_constraint",
+          "step": 1,
+          "summary": "gnomAD constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 — moderately constrained (GRCh38 (gnomAD v4))"
+        },
+        {
+          "found": true,
+          "id": "step2-myvariant-clinvar",
+          "queryTime": "2026-11-27T21:30:40.141Z",
+          "raw": {
+            "alreadyClassified": false,
+            "recordCount": 2,
+            "significance": "Uncertain significance",
+            "status": "vus"
+          },
+          "source": "myvariant",
+          "step": 2,
+          "summary": "ClinVar: classified as 'Uncertain significance' (2 records)"
+        },
+        {
+          "found": false,
+          "id": "step2-myvariant-gnomad-freq",
+          "queryTime": "2026-11-27T21:30:40.141Z",
+          "raw": {
+            "af": null,
+            "common": false
+          },
+          "relevance": "medium",
+          "source": "myvariant",
+          "step": 2,
+          "summary": "gnomAD: allele frequency unavailable in this response"
+        },
+        {
+          "found": true,
+          "id": "step2-myvariant-dbnsfp",
+          "queryTime": "2026-11-27T21:30:40.141Z",
+          "raw": {
+            "alphamissense": {
+              "label": "likely benign",
+              "predRaw": [
+                "B",
+                "B",
+                "B"
+              ],
+              "score": 0.2471
+            },
+            "cadd": 26.7,
+            "perResidueConservation": {
+              "gerp": 4.4,
+              "phyloP": 2.959
+            },
+            "polyphen": "P",
+            "revel": 0.677,
+            "sift": "T",
+            "spliceaiMax": null
+          },
+          "source": "myvariant",
+          "step": 2,
+          "summary": "In-silico predictors: AlphaMissense 0.25 (likely benign), REVEL 0.68, CADD 26.7"
+        },
+        {
+          "found": true,
+          "id": "step2-ensembl-conservation",
+          "queryTime": "2026-11-27T21:30:41.580Z",
+          "raw": {
+            "chrom": "11",
+            "elementScore": 47.9,
+            "elements": [
+              {
+                "ID": 95940000150065,
+                "end": 2570761,
+                "feature_type": "constrained",
+                "score": 47.9,
+                "seq_region_name": "11",
+                "start": 2570625,
+                "strand": -1
+              }
+            ],
+            "inElement": true,
+            "perResidueGerp": 4.4,
+            "perResiduePhyloP": 2.959,
+            "pos": 2570731
+          },
+          "source": "ensembl_conservation",
+          "step": 2,
+          "summary": "Ensembl conservation: lies within a GERP constrained element (score 47.9), GERP++ 4.4, phyloP 2.96 — highly conserved across mammals"
+        },
+        {
+          "found": true,
+          "id": "step4-ensembl-diopt",
+          "queryTime": "2026-11-27T21:31:15.324Z",
+          "raw": {
+            "dioptMax": null,
+            "dioptScore": null,
+            "homologyCount": 1,
+            "mouseGeneId": "ENSMUSG00000009545",
+            "mouseGeneSymbol": "Kcnq1",
+            "orthologType": "ortholog_one2one",
+            "percentIdentity": 88.7725,
+            "quality": "high"
+          },
+          "source": "ensembl_diopt",
+          "step": 4,
+          "summary": "Ensembl: clean 1:1 mouse ortholog (Kcnq1, 89% identity), DIOPT rank unavailable"
+        },
+        {
+          "found": false,
+          "id": "step4-impc-none",
+          "queryTime": "2026-11-27T21:31:48.938Z",
+          "raw": {
+            "marker_symbol": "Kcnq1",
+            "numFound": 0
+          },
+          "relevance": "unscored",
+          "source": "impc",
+          "step": 4,
+          "summary": "IMPC: no significant knockout phenotype recorded for Kcnq1"
+        },
+        {
+          "found": false,
+          "id": "step4-monarch-phenodigm",
+          "queryTime": "2026-11-27T21:31:49.995Z",
+          "raw": {
+            "hpoTermIds": [
+              "HP:0001657",
+              "HP:0011675",
+              "HP:0001645"
+            ],
+            "mpTermIds": []
+          },
+          "source": "monarch_phenodigm",
+          "step": 4,
+          "summary": "Monarch/Phenodigm: similarity not computed — no mouse phenotype (MP) terms to compare (mouse terms passed to Grok for direct review in Step 5)"
+        },
+        {
+          "id": "step5-literature",
+          "source": "monarch_phenodigm",
+          "step": 5,
+          "queryTime": "2026-11-27T21:32:33.494Z",
+          "found": true,
+          "relevance": "unscored",
+          "summary": "Literature: 1,082 papers on KCNQ1 + Long-QT syndrome; most relevant: \"Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk\"",
+          "raw": {
+            "query": "(TITLE:\"KCNQ1\" OR ABSTRACT:\"KCNQ1\") AND (\"Long-QT syndrome\") AND (variant OR mutation OR missense OR pathogenic OR phenotype OR function)",
+            "count": 1082,
+            "papers": [
+              {
+                "authors": "Harvey ML, Osborn E, Lancaster MC, Smith JE, Shen Q, Abe TA, Cai R, Muhammad A, Kannankeril R, Yang T, Calandranis ME, Blackwell DJ, Dolder RE, Aldridge JL, Fleming MR, Blair MA, Soria E, O'Sullivan JW, Davogustto G, Kroncke BM, MacRae CA, Knollmann BC, Roth FP, Parikh VN, Ashley EA, Vandenberg JI, Ng CA, Roden DM, Glazer AM.",
+                "doi": "10.1161/circulationaha.126.080900",
+                "journal": "Circulation",
+                "pmid": "42899351",
+                "title": "Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42899351/",
+                "year": "2026"
+              },
+              {
+                "authors": "Chang-Gonzalez AC, Bell EW, Vanoye CG, Guadarrama E, Desai RR, DeKeyser JM, Butcher KR, Scott J, Sanders CR, George AL, Ledwitch KV, Meiler J.",
+                "doi": "10.1073/pnas.2537217123",
+                "journal": "Proc Natl Acad Sci U S A",
+                "pmid": "42479828",
+                "title": "Classification models for KCNQ1 variants distinguish functional and trafficking effects to enhance pathogenicity interpretation",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42479828/",
+                "year": "2026"
+              },
+              {
+                "authors": "Savelev AA, Larsson N, Dahlberg P, Christensen AH, Bugge C, Bulatovic I, Gardovic T, Svensson A, Ljungström E, Markljung M, Ringborn M, Lundin C, Goldenberg I, McNitt S, Polonsky B, Graff C, Zareba W, Haugaa KH, Platonov PG.",
+                "doi": "10.1016/j.hrthm.2026.03.1911",
+                "journal": "Heart Rhythm",
+                "pmid": "41881367",
+                "title": "Genotype-phenotype correlation of 139 p.Gln530Ter-KCNQ1 patients with inherited long QT syndrome",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/41881367/",
+                "year": "2026"
+              },
+              {
+                "authors": "Vo TD, Kieu ND, Tran LUP, Van Khanh Nguyen T, Nguyen TT, Lo LW, Dao TTB.",
+                "doi": "10.1007/s12012-026-10125-8",
+                "journal": "Cardiovasc Toxicol",
+                "pmid": "42126717",
+                "title": "Low Dose Amitriptyline-Induced Electrical Storm Unmasking a Novel SCN5A and KCNQ1 Compound Genotype: Insights from Family Cascade Screening",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/42126717/",
+                "year": "2026"
+              }
+            ]
+          }
+        }
+      ],
+      "pipeline": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": {
+          "value": 0.85,
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+        },
+        "crossSpecies": {
+          "value": 0.09,
+          "label": "low",
+          "reason": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85)."
+        },
+        "overall": {
+          "label": "low",
+          "reason": "Overall low (gene-prior 0.58, variant-effect 0.41, cross-species 0.09). Not yet strong enough to act on."
+        }
+      },
+      "plainLanguageSummary": "The variant is a missense change (p.Ala194Val) in KCNQ1, a gene already linked to long-QT syndrome via loss-of-function and dominant-negative effects on the IKs current. Computational predictors disagree (AlphaMissense calls it benign while REVEL and CADD flag it deleterious) and the site is conserved, producing only moderate variant-effect support. Mouse knockout data were available but produced no phenotype, keeping cross-species evidence low even after the mechanism gate (0.85) confirmed that a LoF model remains relevant; overall therefore stays low.",
+      "predictorAgreement": "AlphaMissense predicts benign while REVEL (0.677) and CADD (26.7) indicate deleterious",
+      "lethalitySignal": null,
+      "generatedAt": "2026-11-27T21:32:33.495Z"
+    },
+    "doctorBrief": {
+      "runId": "fa51d85f-1e66-4265-9b16-2967ae57dde9",
+      "variant": "11:g.2570731C>T",
+      "geneSymbol": "KCNQ1",
+      "clinicalContext": "long_qt",
+      "overall": "low",
+      "summary": "KCNQ1 p.Ala194Val shows moderate gene-level constraint and conflicting in-silico predictions with high conservation; mouse ortholog data add no phenotype support. Current evidence set remains low and does not yet permit reclassification.",
+      "perLayerReasons": {
+        "genePrior": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters.",
+        "variantEffect": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence.",
+        "mechanismGate": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction.",
+        "crossSpecies": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85)."
+      },
+      "acmgRows": [
+        {
+          "code": "PP2",
+          "direction": "pathogenic",
+          "fact": "Missense variant in KCNQ1 (missense-z 2.15) where missense changes are a common disease mechanism for long-QT type 1.",
+          "strength": "supporting"
+        }
+      ],
+      "whatWouldChangeThis": "Segregation data in affected relatives, a well-validated functional assay demonstrating IKs reduction, or a new missense at the same residue already classified pathogenic would increase .",
+      "suggestedFollowUp": null,
+      "generatedAt": "2026-11-27T21:32:33.495Z"
+    }
+  },
+  "events": [
+    {
+      "type": "narration",
+      "data": "This is a missense variant in KCNQ1. I'll check the human evidence first, then look across species."
+    },
+    {
+      "type": "narration",
+      "data": "This is a missense variant in KCNQ1. I'll check the human evidence first, then look across species."
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step1-gnomad-constraint",
+        "queryTime": "2026-11-27T21:30:40.010Z",
+        "raw": {
+          "assembly": "GRCh38 (gnomAD v4)",
+          "constraint": {
+            "exp_lof": 72.35160388370907,
+            "lof_z": 2.3289339137135165,
+            "mis_z": 2.151575996248634,
+            "obs_lof": 49,
+            "oe_lof": 0.6772482898756167,
+            "oe_lof_upper": 0.8592906496161417,
+            "oe_mis": 0.8358986044073895,
+            "pli": 1.9271768881606833e-11,
+            "syn_z": -1.0970338510727686
+          },
+          "geneId": "ENSG00000053918",
+          "loeuf": 0.8592906496161417,
+          "misZ": 2.151575996248634,
+          "pli": 1.9271768881606833e-11
+        },
+        "source": "gnomad_constraint",
+        "step": 1,
+        "summary": "gnomAD constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 — moderately constrained (GRCh38 (gnomAD v4))"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step1-gnomad-constraint",
+        "queryTime": "2026-11-27T21:30:40.010Z",
+        "raw": {
+          "assembly": "GRCh38 (gnomAD v4)",
+          "constraint": {
+            "exp_lof": 72.35160388370907,
+            "lof_z": 2.3289339137135165,
+            "mis_z": 2.151575996248634,
+            "obs_lof": 49,
+            "oe_lof": 0.6772482898756167,
+            "oe_lof_upper": 0.8592906496161417,
+            "oe_mis": 0.8358986044073895,
+            "pli": 1.9271768881606833e-11,
+            "syn_z": -1.0970338510727686
+          },
+          "geneId": "ENSG00000053918",
+          "loeuf": 0.8592906496161417,
+          "misZ": 2.151575996248634,
+          "pli": 1.9271768881606833e-11
+        },
+        "source": "gnomad_constraint",
+        "step": 1,
+        "summary": "gnomAD constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 — moderately constrained (GRCh38 (gnomAD v4))"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-myvariant-clinvar",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "alreadyClassified": false,
+          "recordCount": 2,
+          "significance": "Uncertain significance",
+          "status": "vus"
+        },
+        "source": "myvariant",
+        "step": 2,
+        "summary": "ClinVar: classified as 'Uncertain significance' (2 records)"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-myvariant-clinvar",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "alreadyClassified": false,
+          "recordCount": 2,
+          "significance": "Uncertain significance",
+          "status": "vus"
+        },
+        "source": "myvariant",
+        "step": 2,
+        "summary": "ClinVar: classified as 'Uncertain significance' (2 records)"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step2-myvariant-gnomad-freq",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "af": null,
+          "common": false
+        },
+        "relevance": "medium",
+        "source": "myvariant",
+        "step": 2,
+        "summary": "gnomAD: allele frequency unavailable in this response"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step2-myvariant-gnomad-freq",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "af": null,
+          "common": false
+        },
+        "relevance": "medium",
+        "source": "myvariant",
+        "step": 2,
+        "summary": "gnomAD: allele frequency unavailable in this response"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-myvariant-dbnsfp",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "alphamissense": {
+            "label": "likely benign",
+            "predRaw": [
+              "B",
+              "B",
+              "B"
+            ],
+            "score": 0.2471
+          },
+          "cadd": 26.7,
+          "perResidueConservation": {
+            "gerp": 4.4,
+            "phyloP": 2.959
+          },
+          "polyphen": "P",
+          "revel": 0.677,
+          "sift": "T",
+          "spliceaiMax": null
+        },
+        "source": "myvariant",
+        "step": 2,
+        "summary": "In-silico predictors: AlphaMissense 0.25 (likely benign), REVEL 0.68, CADD 26.7"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-myvariant-dbnsfp",
+        "queryTime": "2026-11-27T21:30:40.141Z",
+        "raw": {
+          "alphamissense": {
+            "label": "likely benign",
+            "predRaw": [
+              "B",
+              "B",
+              "B"
+            ],
+            "score": 0.2471
+          },
+          "cadd": 26.7,
+          "perResidueConservation": {
+            "gerp": 4.4,
+            "phyloP": 2.959
+          },
+          "polyphen": "P",
+          "revel": 0.677,
+          "sift": "T",
+          "spliceaiMax": null
+        },
+        "source": "myvariant",
+        "step": 2,
+        "summary": "In-silico predictors: AlphaMissense 0.25 (likely benign), REVEL 0.68, CADD 26.7"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-ensembl-conservation",
+        "queryTime": "2026-11-27T21:30:41.580Z",
+        "raw": {
+          "chrom": "11",
+          "elementScore": 47.9,
+          "elements": [
+            {
+              "ID": 95940000150065,
+              "end": 2570761,
+              "feature_type": "constrained",
+              "score": 47.9,
+              "seq_region_name": "11",
+              "start": 2570625,
+              "strand": -1
+            }
+          ],
+          "inElement": true,
+          "perResidueGerp": 4.4,
+          "perResiduePhyloP": 2.959,
+          "pos": 2570731
+        },
+        "source": "ensembl_conservation",
+        "step": 2,
+        "summary": "Ensembl conservation: lies within a GERP constrained element (score 47.9), GERP++ 4.4, phyloP 2.96 — highly conserved across mammals"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step2-ensembl-conservation",
+        "queryTime": "2026-11-27T21:30:41.580Z",
+        "raw": {
+          "chrom": "11",
+          "elementScore": 47.9,
+          "elements": [
+            {
+              "ID": 95940000150065,
+              "end": 2570761,
+              "feature_type": "constrained",
+              "score": 47.9,
+              "seq_region_name": "11",
+              "start": 2570625,
+              "strand": -1
+            }
+          ],
+          "inElement": true,
+          "perResidueGerp": 4.4,
+          "perResiduePhyloP": 2.959,
+          "pos": 2570731
+        },
+        "source": "ensembl_conservation",
+        "step": 2,
+        "summary": "Ensembl conservation: lies within a GERP constrained element (score 47.9), GERP++ 4.4, phyloP 2.96 — highly conserved across mammals"
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": null,
+        "mechanismGate": null,
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": null,
+        "mechanismGate": null,
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "narration",
+      "data": "No conclusive human-only answer — checking what's known in mice."
+    },
+    {
+      "type": "narration",
+      "data": "No conclusive human-only answer — checking what's known in mice."
+    },
+    {
+      "type": "narration",
+      "data": "One thing to flag: AlphaMissense predicts benign while REVEL (0.677) and CADD (26.7) indicate deleterious"
+    },
+    {
+      "type": "narration",
+      "data": "One thing to flag: AlphaMissense predicts benign while REVEL (0.677) and CADD (26.7) indicate deleterious"
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": null,
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": null,
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "narration",
+      "data": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+    },
+    {
+      "type": "narration",
+      "data": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": {
+          "value": 0.85,
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+        },
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": {
+          "value": 0.85,
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+        },
+        "crossSpecies": null,
+        "overall": null
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step4-ensembl-diopt",
+        "queryTime": "2026-11-27T21:31:15.324Z",
+        "raw": {
+          "dioptMax": null,
+          "dioptScore": null,
+          "homologyCount": 1,
+          "mouseGeneId": "ENSMUSG00000009545",
+          "mouseGeneSymbol": "Kcnq1",
+          "orthologType": "ortholog_one2one",
+          "percentIdentity": 88.7725,
+          "quality": "high"
+        },
+        "source": "ensembl_diopt",
+        "step": 4,
+        "summary": "Ensembl: clean 1:1 mouse ortholog (Kcnq1, 89% identity), DIOPT rank unavailable"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": true,
+        "id": "step4-ensembl-diopt",
+        "queryTime": "2026-11-27T21:31:15.324Z",
+        "raw": {
+          "dioptMax": null,
+          "dioptScore": null,
+          "homologyCount": 1,
+          "mouseGeneId": "ENSMUSG00000009545",
+          "mouseGeneSymbol": "Kcnq1",
+          "orthologType": "ortholog_one2one",
+          "percentIdentity": 88.7725,
+          "quality": "high"
+        },
+        "source": "ensembl_diopt",
+        "step": 4,
+        "summary": "Ensembl: clean 1:1 mouse ortholog (Kcnq1, 89% identity), DIOPT rank unavailable"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step4-impc-none",
+        "queryTime": "2026-11-27T21:31:48.938Z",
+        "raw": {
+          "marker_symbol": "Kcnq1",
+          "numFound": 0
+        },
+        "relevance": "unscored",
+        "source": "impc",
+        "step": 4,
+        "summary": "IMPC: no significant knockout phenotype recorded for Kcnq1"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step4-impc-none",
+        "queryTime": "2026-11-27T21:31:48.938Z",
+        "raw": {
+          "marker_symbol": "Kcnq1",
+          "numFound": 0
+        },
+        "relevance": "unscored",
+        "source": "impc",
+        "step": 4,
+        "summary": "IMPC: no significant knockout phenotype recorded for Kcnq1"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step4-monarch-phenodigm",
+        "queryTime": "2026-11-27T21:31:49.995Z",
+        "raw": {
+          "hpoTermIds": [
+            "HP:0001657",
+            "HP:0011675",
+            "HP:0001645"
+          ],
+          "mpTermIds": []
+        },
+        "source": "monarch_phenodigm",
+        "step": 4,
+        "summary": "Monarch/Phenodigm: similarity not computed — no mouse phenotype (MP) terms to compare (mouse terms passed to Grok for direct review in Step 5)"
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "found": false,
+        "id": "step4-monarch-phenodigm",
+        "queryTime": "2026-11-27T21:31:49.995Z",
+        "raw": {
+          "hpoTermIds": [
+            "HP:0001657",
+            "HP:0011675",
+            "HP:0001645"
+          ],
+          "mpTermIds": []
+        },
+        "source": "monarch_phenodigm",
+        "step": 4,
+        "summary": "Monarch/Phenodigm: similarity not computed — no mouse phenotype (MP) terms to compare (mouse terms passed to Grok for direct review in Step 5)"
+      }
+    },
+    {
+      "type": "narration",
+      "data": "No mouse knockout phenotype data was available for KCNQ1 in this check, so we could not compare any actual terms against your long-QT-related HPO features."
+    },
+    {
+      "type": "narration",
+      "data": "No mouse knockout phenotype data was available for KCNQ1 in this check, so we could not compare any actual terms against your long-QT-related HPO features."
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "id": "step5-literature",
+        "source": "monarch_phenodigm",
+        "step": 5,
+        "queryTime": "2026-11-27T21:32:07.688Z",
+        "found": true,
+        "relevance": "unscored",
+        "summary": "Literature: 1,082 papers on KCNQ1 + Long-QT syndrome; most relevant: \"Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk\"",
+        "raw": {
+          "query": "(TITLE:\"KCNQ1\" OR ABSTRACT:\"KCNQ1\") AND (\"Long-QT syndrome\") AND (variant OR mutation OR missense OR pathogenic OR phenotype OR function)",
+          "count": 1082,
+          "papers": [
+            {
+              "authors": "Harvey ML, Osborn E, Lancaster MC, Smith JE, Shen Q, Abe TA, Cai R, Muhammad A, Kannankeril R, Yang T, Calandranis ME, Blackwell DJ, Dolder RE, Aldridge JL, Fleming MR, Blair MA, Soria E, O'Sullivan JW, Davogustto G, Kroncke BM, MacRae CA, Knollmann BC, Roth FP, Parikh VN, Ashley EA, Vandenberg JI, Ng CA, Roden DM, Glazer AM.",
+              "doi": "10.1161/circulationaha.126.080900",
+              "journal": "Circulation",
+              "pmid": "42899351",
+              "title": "Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42899351/",
+              "year": "2026"
+            },
+            {
+              "authors": "Chang-Gonzalez AC, Bell EW, Vanoye CG, Guadarrama E, Desai RR, DeKeyser JM, Butcher KR, Scott J, Sanders CR, George AL, Ledwitch KV, Meiler J.",
+              "doi": "10.1073/pnas.2537217123",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "42479828",
+              "title": "Classification models for KCNQ1 variants distinguish functional and trafficking effects to enhance pathogenicity interpretation",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42479828/",
+              "year": "2026"
+            },
+            {
+              "authors": "Savelev AA, Larsson N, Dahlberg P, Christensen AH, Bugge C, Bulatovic I, Gardovic T, Svensson A, Ljungström E, Markljung M, Ringborn M, Lundin C, Goldenberg I, McNitt S, Polonsky B, Graff C, Zareba W, Haugaa KH, Platonov PG.",
+              "doi": "10.1016/j.hrthm.2026.03.1911",
+              "journal": "Heart Rhythm",
+              "pmid": "41881367",
+              "title": "Genotype-phenotype correlation of 139 p.Gln530Ter-KCNQ1 patients with inherited long QT syndrome",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41881367/",
+              "year": "2026"
+            },
+            {
+              "authors": "Vo TD, Kieu ND, Tran LUP, Van Khanh Nguyen T, Nguyen TT, Lo LW, Dao TTB.",
+              "doi": "10.1007/s12012-026-10125-8",
+              "journal": "Cardiovasc Toxicol",
+              "pmid": "42126717",
+              "title": "Low Dose Amitriptyline-Induced Electrical Storm Unmasking a Novel SCN5A and KCNQ1 Compound Genotype: Insights from Family Cascade Screening",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42126717/",
+              "year": "2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "fragment",
+      "data": {
+        "id": "step5-literature",
+        "source": "monarch_phenodigm",
+        "step": 5,
+        "queryTime": "2026-11-27T21:32:07.688Z",
+        "found": true,
+        "relevance": "unscored",
+        "summary": "Literature: 1,082 papers on KCNQ1 + Long-QT syndrome; most relevant: \"Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk\"",
+        "raw": {
+          "query": "(TITLE:\"KCNQ1\" OR ABSTRACT:\"KCNQ1\") AND (\"Long-QT syndrome\") AND (variant OR mutation OR missense OR pathogenic OR phenotype OR function)",
+          "count": 1082,
+          "papers": [
+            {
+              "authors": "Harvey ML, Osborn E, Lancaster MC, Smith JE, Shen Q, Abe TA, Cai R, Muhammad A, Kannankeril R, Yang T, Calandranis ME, Blackwell DJ, Dolder RE, Aldridge JL, Fleming MR, Blair MA, Soria E, O'Sullivan JW, Davogustto G, Kroncke BM, MacRae CA, Knollmann BC, Roth FP, Parikh VN, Ashley EA, Vandenberg JI, Ng CA, Roden DM, Glazer AM.",
+              "doi": "10.1161/circulationaha.126.080900",
+              "journal": "Circulation",
+              "pmid": "42899351",
+              "title": "Multimodal KCNQ1 Variant-Effect Maps Define Ion Channel Mechanisms and Disease Risk",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42899351/",
+              "year": "2026"
+            },
+            {
+              "authors": "Chang-Gonzalez AC, Bell EW, Vanoye CG, Guadarrama E, Desai RR, DeKeyser JM, Butcher KR, Scott J, Sanders CR, George AL, Ledwitch KV, Meiler J.",
+              "doi": "10.1073/pnas.2537217123",
+              "journal": "Proc Natl Acad Sci U S A",
+              "pmid": "42479828",
+              "title": "Classification models for KCNQ1 variants distinguish functional and trafficking effects to enhance pathogenicity interpretation",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42479828/",
+              "year": "2026"
+            },
+            {
+              "authors": "Savelev AA, Larsson N, Dahlberg P, Christensen AH, Bugge C, Bulatovic I, Gardovic T, Svensson A, Ljungström E, Markljung M, Ringborn M, Lundin C, Goldenberg I, McNitt S, Polonsky B, Graff C, Zareba W, Haugaa KH, Platonov PG.",
+              "doi": "10.1016/j.hrthm.2026.03.1911",
+              "journal": "Heart Rhythm",
+              "pmid": "41881367",
+              "title": "Genotype-phenotype correlation of 139 p.Gln530Ter-KCNQ1 patients with inherited long QT syndrome",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41881367/",
+              "year": "2026"
+            },
+            {
+              "authors": "Vo TD, Kieu ND, Tran LUP, Van Khanh Nguyen T, Nguyen TT, Lo LW, Dao TTB.",
+              "doi": "10.1007/s12012-026-10125-8",
+              "journal": "Cardiovasc Toxicol",
+              "pmid": "42126717",
+              "title": "Low Dose Amitriptyline-Induced Electrical Storm Unmasking a Novel SCN5A and KCNQ1 Compound Genotype: Insights from Family Cascade Screening",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42126717/",
+              "year": "2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "narration",
+      "data": "I also pulled the published research — 1,082 papers on KCNQ1 and this condition — to ground the conclusion."
+    },
+    {
+      "type": "narration",
+      "data": "I also pulled the published research — 1,082 papers on KCNQ1 and this condition — to ground the conclusion."
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": {
+          "value": 0.85,
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+        },
+        "crossSpecies": {
+          "value": 0.09,
+          "label": "low",
+          "reason": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85)."
+        },
+        "overall": {
+          "label": "low",
+          "reason": "Overall low (gene-prior 0.58, variant-effect 0.41, cross-species 0.09). Not yet strong enough to act on."
+        }
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "genePrior": {
+          "value": 0.58,
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters."
+        },
+        "variantEffect": {
+          "value": 0.41,
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence."
+        },
+        "mechanismGate": {
+          "value": 0.85,
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction."
+        },
+        "crossSpecies": {
+          "value": 0.09,
+          "label": "low",
+          "reason": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85)."
+        },
+        "overall": {
+          "label": "low",
+          "reason": "Overall low (gene-prior 0.58, variant-effect 0.41, cross-species 0.09). Not yet strong enough to act on."
+        }
+      }
+    },
+    {
+      "type": "narration",
+      "data": "The variant is a missense change (p.Ala194Val) in KCNQ1, a gene already linked to long-QT syndrome via loss-of-function and dominant-negative effects on the IKs current. Computational predictors disagree (AlphaMissense calls it benign while REVEL and CADD flag it deleterious) and the site is conserved, producing only moderate variant-effect support. Mouse knockout data were available but produced no phenotype, keeping cross-species evidence low even after the mechanism gate (0.85) confirmed that a LoF model remains relevant; overall therefore stays low."
+    },
+    {
+      "type": "narration",
+      "data": "The variant is a missense change (p.Ala194Val) in KCNQ1, a gene already linked to long-QT syndrome via loss-of-function and dominant-negative effects on the IKs current. Computational predictors disagree (AlphaMissense calls it benign while REVEL and CADD flag it deleterious) and the site is conserved, producing only moderate variant-effect support. Mouse knockout data were available but produced no phenotype, keeping cross-species evidence low even after the mechanism gate (0.85) confirmed that a LoF model remains relevant; overall therefore stays low."
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "crossSpecies": {
+          "label": "low",
+          "reason": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85).",
+          "value": 0.09
+        },
+        "genePrior": {
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters.",
+          "value": 0.58
+        },
+        "mechanismGate": {
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction.",
+          "value": 0.85
+        },
+        "overall": {
+          "label": "low",
+          "reason": "Overall low (gene-prior 0.58, variant-effect 0.41, cross-species 0.09). Not yet strong enough to act on."
+        },
+        "variantEffect": {
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence.",
+          "value": 0.41
+        }
+      }
+    },
+    {
+      "type": "pipeline_update",
+      "data": {
+        "crossSpecies": {
+          "label": "low",
+          "reason": "Ortholog high, best phenotype relevance n/a → cross-species low after gating (raw 0.1 × gate 0.85).",
+          "value": 0.09
+        },
+        "genePrior": {
+          "label": "moderate",
+          "reason": "Gene constraint: LOEUF 0.86, pLI 0.00, missense-z 2.15 → moderate prior that variation in this gene matters.",
+          "value": 0.58
+        },
+        "mechanismGate": {
+          "reason": "KCNQ1 LoF mechanism (dominant-negative reduction of IKs) for missense variants supports that a knockout is informative despite benign in silico prediction.",
+          "value": 0.85
+        },
+        "overall": {
+          "label": "low",
+          "reason": "Overall low (gene-prior 0.58, variant-effect 0.41, cross-species 0.09). Not yet strong enough to act on."
+        },
+        "variantEffect": {
+          "label": "moderate",
+          "reason": "AlphaMissense headline, predictors DISAGREE, conservation supports → moderate variant-effect evidence.",
+          "value": 0.41
+        }
+      }
+    },
+    {
+      "type": "complete",
+      "briefUrl": "/brief/fa51d85f-1e66-4265-9b16-2967ae57dde9"
+    },
+    {
+      "type": "complete",
+      "briefUrl": "/brief/fa51d85f-1e66-4265-9b16-2967ae57dde9"
+    }
+  ]
+}

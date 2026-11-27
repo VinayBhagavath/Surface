@@ -1,0 +1,1 @@
+{"replicas":1,"concurrency":5,"rate":98,"traffic":"burst","seed":7,"submitted":1,"completed":0,"failed":1,"elapsedMs":717,"jobsPerSec":0,"p50Ms":630,"p95Ms":630,"p99Ms":630,"queueSamples":1,"queueP95Ms":250,"retries":0,"commits":0,"duplicateSubmissions":1,"cpuSamples":1,"meanCpuPercent":4.19,"peakSampledMiB":60.69,"sampleError":false,"killToCompletionMs":null}

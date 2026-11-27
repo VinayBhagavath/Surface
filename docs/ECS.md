@@ -1,6 +1,6 @@
 # Surface on ECS Fargate
 
-Status on November 27, 2026. The standalone image ran locally behind a load balancer with up to four replicas. The CloudFormation template passed cfn-lint. AWS deployment is **prepared only**, per the project owner's instruction. CloudWatch metrics, the dashboard and AWS cost per job still need verification in an account.
+Status on November 27, 2026. The standalone image ran locally behind a load balancer with up to four replicas. The Linux/arm64 release image ran as UID 1000, returned ready against shared Redis and returned HTTP 400 for malformed intake. The matching Fargate template passed cfn-lint. AWS deployment is **prepared only**, per the project owner's instruction. CloudWatch metrics, the dashboard and AWS cost per job still need verification in an account.
 
 ## Dependencies and cost boundary
 
@@ -12,7 +12,7 @@ Steady state uses two 0.5-vCPU, 1-GiB tasks, one ALB, seven days of logs and a d
 
 ## Build and release after separate authorization
 
-Use a shell with AWS CLI v2, Docker buildx, an explicit AWS profile/region, a dedicated ECR repository name and the parameters below. The runtime platform is Linux/amd64. All replicas use the same built image and its build-time Server Action key.
+The host-side deployment commands below are a runbook. Use a shell with AWS CLI v2, Docker buildx, an explicit AWS profile/region, a dedicated ECR repository name and the parameters below. The runtime platform is Linux/arm64. All replicas use the same built image and its build-time Server Action key.
 
 ```sh
 export AWS_PROFILE=your-profile AWS_REGION=your-region
@@ -22,7 +22,7 @@ registry="$account.dkr.ecr.$AWS_REGION.amazonaws.com"
 tag=$(git rev-parse HEAD)
 aws ecr create-repository --repository-name "$SURFACE_REPO" --image-tag-mutability IMMUTABLE --image-scanning-configuration scanOnPush=true
 aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
-docker buildx build --platform linux/amd64 --provenance=false -t "$registry/$SURFACE_REPO:$tag" --push .
+docker buildx build --platform linux/arm64 --provenance=false -t "$registry/$SURFACE_REPO:$tag" --push .
 digest=$(aws ecr describe-images --repository-name "$SURFACE_REPO" --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)
 aws cloudformation deploy --stack-name surface-portfolio --template-file infra/ecs.yaml --capabilities CAPABILITY_IAM \
   --parameter-overrides Vpc="$SURFACE_VPC" PublicSubnets="$SURFACE_PUBLIC_SUBNETS" TaskSubnets="$SURFACE_PRIVATE_SUBNETS" \

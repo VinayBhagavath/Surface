@@ -1,0 +1,461 @@
+[
+  {
+    "_aws": {
+      "Timestamp": 1795815038652,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "Submitted",
+              "Unit": "Count"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Submitted": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815038878,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "QueueMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "QueueMs": 232
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815039281,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step0-vep",
+    "StageMs": 109
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815040010,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step1-constraint",
+    "StageMs": 230
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815040141,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step2-myvariant",
+    "StageMs": 367
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815045344,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step2-conservation",
+    "StageMs": 3764
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815055979,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "grok-predictor",
+    "StageMs": 9447
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815074442,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "grok-gate",
+    "StageMs": 17552
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815108071,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "ApiFailure",
+              "Unit": "Count"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "ApiFailure": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815108072,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "ApiRetry",
+              "Unit": "Count"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "ApiRetry": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815108438,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "ApiFailure",
+              "Unit": "Count"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "ApiFailure": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815108439,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step4-diopt",
+    "StageMs": 33115
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815109393,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step4-impc",
+    "StageMs": 456
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815109995,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step4-monarch",
+    "StageMs": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815117249,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "grok-crossspecies",
+    "StageMs": 6664
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815127410,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "step5-literature",
+    "StageMs": 9605
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815153214,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "grok-synthesis",
+    "StageMs": 24629
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815153502,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "Committed",
+              "Unit": "Count"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Committed": 1
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815153502,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            [
+              "Stage"
+            ]
+          ],
+          "Metrics": [
+            {
+              "Name": "StageMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "Stage": "commit-result",
+    "StageMs": 6
+  },
+  {
+    "_aws": {
+      "Timestamp": 1795815154680,
+      "CloudWatchMetrics": [
+        {
+          "Namespace": "Surface",
+          "Dimensions": [
+            []
+          ],
+          "Metrics": [
+            {
+              "Name": "EndToEndMs",
+              "Unit": "Milliseconds"
+            }
+          ]
+        }
+      ]
+    },
+    "job": "2d72988c1f59ea8263b7986b",
+    "EndToEndMs": 116034
+  }
+]

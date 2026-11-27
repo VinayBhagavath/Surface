@@ -2,7 +2,7 @@
 
 Turn a genetic **variant of uncertain significance** into a live,
 confidence-scored evidence review — in plain language a patient can follow, and
-in a printable Doctor Brief a clinician can act on.
+in a printable Doctor Brief for research review.
 
 A user uploads their sequencing file (VCF). Every variant is annotated to its
 gene + consequence with live Ensembl VEP; the user picks the one to investigate.
@@ -22,10 +22,14 @@ step — and can **speak those thoughts aloud in the Grok voice**.
 
 ---
 
+## Portfolio and validation
+
+The four-page [technical portfolio](portfolio/Surface_Portfolio.pdf) follows a verified KCNQ1 case from upload to Doctor Brief. The [case study](docs/CASE_STUDY.md), [engineering decisions](docs/ENGINEERING_DECISIONS.md), [requirements and tests](docs/VALIDATION.md) and [benchmark results](docs/PERFORMANCE.md) provide the supporting evidence. The [ECS deployment](docs/ECS.md) is prepared for a separately authorized release.
+
 ## The experience (one clean, live flow)
 
 1. **Upload** (`/`) — the VCF is parsed **in the browser** (`lib/vcf.ts`); only
-   parsed variant coordinates leave the page, and nothing is stored. Every
+   parsed records leave the page for annotation. The raw upload stays in the browser. Every
    variant is annotated via live VEP (`app/actions/annotate-vcf.ts`).
 2. **Pick a variant + clinical context**, then "Investigate this variant" fires
    the real pipeline (`app/actions/start-run.ts` → Inngest) and routes to the
@@ -46,7 +50,7 @@ step — and can **speak those thoughts aloud in the Grok voice**.
      CRISPR/gene-therapy one-liner and the papers it's based on.
 5. **Doctor Brief** (`/brief/[runId]`) — the printable, ACMG-framed brief built
    from the stored `RunOutput`.
-6. **Watch** (`/watch`) — every completed run is registered with the Watcher,
+6. **Watch** (`/watch`) — each completed full investigation is registered with the Watcher,
    which re-checks the evidence on a schedule and flags changes.
 
 Everything on the session page is driven by the per-run Inngest **Realtime**
