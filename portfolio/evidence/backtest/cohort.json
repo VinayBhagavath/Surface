@@ -1,0 +1,1243 @@
+{
+ "source": "ClinGen Evidence Repository export (erepo.tabbed.txt), downloaded 2026-11-27",
+ "seed": 20261127,
+ "eligiblePool": 2783,
+ "historyChecked": 387,
+ "featured": {
+  "vcv": "197094",
+  "name": "NM_000023.4(SGCA):c.320C>T (p.Ala107Val)",
+  "gene": "SGCA",
+  "variant": "17:g.50167954C>T",
+  "context": "neuromuscular",
+  "panel": "Limb Girdle Muscular Dystrophy VCEP",
+  "assertion": "Likely Pathogenic",
+  "label": "P",
+  "approved": "2026-04-28",
+  "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA245046/MONDO:0015152/189",
+  "priorSubmissions": [
+   {
+    "scv": "SCV001463227",
+    "submitter": "Natera, Inc.",
+    "evaluated": "2020-06-06",
+    "classification": "Likely benign"
+   },
+   {
+    "scv": "SCV003827586",
+    "submitter": "Revvity Omics, Revvity",
+    "evaluated": "2023-02-24",
+    "classification": "Uncertain significance"
+   },
+   {
+    "scv": "SCV000229993",
+    "submitter": "Eurofins Ntd Llc (ga)",
+    "evaluated": "2014-11-23",
+    "classification": "Uncertain significance"
+   },
+   {
+    "scv": "SCV001016806",
+    "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+    "evaluated": "2026-02-04",
+    "classification": "Likely benign"
+   },
+   {
+    "scv": "SCV007846197",
+    "submitter": "Blueprint Genetics",
+    "evaluated": "2024-10-07",
+    "classification": "Uncertain significance"
+   }
+  ],
+  "historicallyUncertain": true
+ },
+ "variants": [
+  {
+   "vcv": "483407",
+   "name": "NM_177438.3(DICER1):c.4475T>C (p.Met1492Thr)",
+   "gene": "DICER1",
+   "variant": "14:g.95096445A>G",
+   "context": "cancer",
+   "panel": "DICER1 and miRNA-Processing Gene VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2026-06-23",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA7330841/MONDO:0100216/024",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000896427",
+     "submitter": "Fulgent Genetics, Fulgent Genetics",
+     "evaluated": "2018-10-31",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000669331",
+     "submitter": "Ambry Genetics",
+     "evaluated": "2024-10-10",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000776338",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2026-01-19",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002533009",
+     "submitter": "Sema4, Sema4",
+     "evaluated": "2021-12-05",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005059433",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2024-03-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005385820",
+     "submitter": "GeneDx",
+     "evaluated": "2024-02-05",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV004117382",
+     "submitter": "PreventionGenetics, part of Exact Sciences",
+     "evaluated": "2026-06-05",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "7841",
+   "name": "NM_000314.8(PTEN):c.181C>G (p.His61Asp)",
+   "gene": "PTEN",
+   "variant": "10:g.87925529C>G",
+   "context": "cancer",
+   "panel": "PTEN VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-03-18",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA000330/MONDO:0017623/003",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000028497",
+     "submitter": "OMIM",
+     "evaluated": "2001-12-01",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "497670",
+   "name": "NM_000023.4(SGCA):c.662G>C (p.Arg221Pro)",
+   "gene": "SGCA",
+   "variant": "17:g.50169169G>C",
+   "context": "neuromuscular",
+   "panel": "Limb Girdle Muscular Dystrophy VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2025-01-07",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA400180670/MONDO:0015152/189",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000702310",
+     "submitter": "Eurofins Ntd Llc (ga)",
+     "evaluated": "2016-10-10",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV003827544",
+     "submitter": "Revvity Omics, Revvity",
+     "evaluated": "2019-02-20",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "469904",
+   "name": "NM_000038.6(APC):c.3083G>T (p.Ser1028Ile)",
+   "gene": "APC",
+   "variant": "5:g.112838677G>T",
+   "context": "cancer",
+   "panel": "InSiGHT Hereditary Colorectal Cancer/Polyposis VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2023-02-25",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA16028086/MONDO:0021056/089",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000647422",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2017-07-19",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001957042",
+     "submitter": "Joint Genome Diagnostic Labs from Nijmegen and Maastricht, Radboudumc and MUMC+",
+     "evaluated": "2021-10-02",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001969774",
+     "submitter": "Clinical Genetics DNA and cytogenetics Diagnostics Lab, Erasmus MC, Erasmus Medical Center",
+     "evaluated": "2021-10-08",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "561109",
+   "name": "NM_005629.4(SLC6A8):c.340C>A (p.Gln114Lys)",
+   "gene": "SLC6A8",
+   "variant": "X:g.153690452C>A",
+   "context": "metabolic",
+   "panel": "Cerebral Creatine Deficiency Syndromes VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-09-15",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA415077728/MONDO:0010305/027",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000807540",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2017-09-01",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "36202",
+   "name": "NM_000162.5(GCK):c.1386G>T (p.Met462Ile)",
+   "gene": "GCK",
+   "variant": "7:g.44145148C>A",
+   "context": "metabolic",
+   "panel": "Monogenic Diabetes VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2023-09-01",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA213763/MONDO:0015967/086",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000842162",
+     "submitter": "Athena Diagnostics",
+     "evaluated": "2018-05-29",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001986062",
+     "submitter": "GeneDx",
+     "evaluated": "2019-10-08",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000052520",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2019-01-24",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001324000",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2017-04-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001324001",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2017-04-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001324002",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2017-04-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001324003",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2017-04-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001422602",
+     "submitter": "Broad Center for Mendelian Genomics, Broad Institute of MIT and Harvard",
+     "evaluated": "2020-01-22",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002605045",
+     "submitter": "Clinical Genomics, Uppaluri K&H Personalized Medicine Clinic",
+     "evaluated": "2022-12-11",
+     "classification": "Uncertain risk allele"
+    },
+    {
+     "scv": "SCV002812338",
+     "submitter": "Fulgent Genetics, Fulgent Genetics",
+     "evaluated": "2021-08-13",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "2136853",
+   "name": "NM_001033855.3(DCLRE1C):c.82G>C (p.Ala28Pro)",
+   "gene": "DCLRE1C",
+   "variant": "10:g.14953929C>G",
+   "context": "immune",
+   "panel": "Severe Combined Immunodeficiency Disease  VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2024-01-23",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA376065726/MONDO:0011225/116",
+   "priorSubmissions": [
+    {
+     "scv": "SCV003441412",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2022-07-15",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "239054",
+   "name": "NM_001754.5(RUNX1):c.737C>T (p.Thr246Met)",
+   "gene": "RUNX1",
+   "variant": "21:g.34834478G>A",
+   "context": "cancer",
+   "panel": "Myeloid Malignancy VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-07-11",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA10014365/MONDO:0011071/008",
+   "priorSubmissions": [
+    {
+     "scv": "SCV004021518",
+     "submitter": "GeneDx",
+     "evaluated": "2024-02-28",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "102600",
+   "name": "NM_000277.3(PAH):c.157C>T (p.Arg53Cys)",
+   "gene": "PAH",
+   "variant": "12:g.102912802G>A",
+   "context": "metabolic",
+   "panel": "Phenylketonuria VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2021-05-29",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA229445/MONDO:0009861/006",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000788553",
+     "submitter": "Counsyl",
+     "evaluated": "2017-12-28",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000119434",
+     "submitter": "DeBelle Laboratory for Biochemical Genetics, MUHC/MCH RESEARCH INSTITUTE",
+     "evaluated": "2014-03-19",
+     "classification": "not provided"
+    }
+   ]
+  },
+  {
+   "vcv": "575500",
+   "name": "NM_001754.5(RUNX1):c.856C>A (p.Gln286Lys)",
+   "gene": "RUNX1",
+   "variant": "21:g.34799412G>T",
+   "context": "cancer",
+   "panel": "Myeloid Malignancy VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-09-11",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA10014280/MONDO:0011071/008",
+   "priorSubmissions": [
+    {
+     "scv": "SCV005055496",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2023-12-12",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "1655657",
+   "name": "NM_005249.5(FOXG1):c.1058A>G (p.Asn353Ser)",
+   "gene": "FOXG1",
+   "variant": "14:g.28768337A>G",
+   "context": "neurodevelopmental",
+   "panel": "Rett and Angelman-like Disorders VCEP",
+   "assertion": "Benign",
+   "label": "B",
+   "approved": "2024-10-30",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA7140653/MONDO:0100040/035",
+   "priorSubmissions": [
+    {
+     "scv": "SCV003833647",
+     "submitter": "Revvity Omics, Revvity",
+     "evaluated": "2020-10-02",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "2757236",
+   "name": "NM_000546.6(TP53):c.829T>G (p.Cys277Gly)",
+   "gene": "TP53",
+   "variant": "17:g.7673791A>C",
+   "context": "cancer",
+   "panel": "TP53 VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2025-12-05",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA397836909/MONDO:0018875/009",
+   "priorSubmissions": [
+    {
+     "scv": "SCV004359981",
+     "submitter": "Color Diagnostics, LLC DBA Color Health",
+     "evaluated": "2023-03-07",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV004323141",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2024-08-13",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "972776",
+   "name": "NM_000162.5(GCK):c.1133C>G (p.Ala378Gly)",
+   "gene": "GCK",
+   "variant": "7:g.44145617G>C",
+   "context": "metabolic",
+   "panel": "Monogenic Diabetes VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-11-25",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA367398802/MONDO:0015967/086",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001422828",
+     "submitter": "Broad Center for Mendelian Genomics, Broad Institute of MIT and Harvard",
+     "evaluated": "2020-01-22",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002173609",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2022-02-05",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "143756",
+   "name": "NM_001110792.2(MECP2):c.1018C>G (p.Leu340Val)",
+   "gene": "MECP2",
+   "variant": "X:g.154030846G>C",
+   "context": "neurodevelopmental",
+   "panel": "Rett and Angelman-like Disorders VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-10-30",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA270593/MONDO:0010726/036",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000188311",
+     "submitter": "RettBASE",
+     "evaluated": "2008-01-21",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001985475",
+     "submitter": "GeneDx",
+     "evaluated": "2020-04-16",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001569155",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2024-05-15",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV004232218",
+     "submitter": "Centre for Population Genomics, CPG",
+     "evaluated": "2024-01-15",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "437194",
+   "name": "NM_130839.5(UBE3A):c.1169A>G (p.Asn390Ser)",
+   "gene": "UBE3A",
+   "variant": "15:g.25371005T>C",
+   "context": "neurodevelopmental",
+   "panel": "Rett and Angelman-like Disorders VCEP",
+   "assertion": "Benign",
+   "label": "B",
+   "approved": "2025-10-28",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA267785490/MONDO:0007113/037",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000597818",
+     "submitter": "Genetic Services Laboratory, University of Chicago",
+     "evaluated": "2015-10-20",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001403504",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2025-10-01",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002523646",
+     "submitter": "Laboratorio de Genetica e Diagnostico Molecular, Hospital Israelita Albert Einstein",
+     "evaluated": "2020-04-07",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005525951",
+     "submitter": "Ambry Genetics",
+     "evaluated": "2024-10-08",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "181944",
+   "name": "NM_000051.4(ATM):c.76G>C (p.Glu26Gln)",
+   "gene": "ATM",
+   "variant": "11:g.108227779G>C",
+   "context": "cancer",
+   "panel": "Hereditary Breast, Ovarian and Pancreatic Cancer VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2025-06-11",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA298210/MONDO:0700270/020",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000602572",
+     "submitter": "ARUP Laboratories, Molecular Genetics and Genomics, ARUP Laboratories",
+     "evaluated": "2017-04-07",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV004205745",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2023-10-31",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000209723",
+     "submitter": "GeneDx",
+     "evaluated": "2024-06-27",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005621518",
+     "submitter": "Athena Diagnostics",
+     "evaluated": "2024-04-11",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005626338",
+     "submitter": "Quest Diagnostics Nichols Institute San Juan Capistrano",
+     "evaluated": "2024-10-31",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002581670",
+     "submitter": "MGZ Medical Genetics Center",
+     "evaluated": "2022-07-28",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002090177",
+     "submitter": "Natera, Inc.",
+     "evaluated": "2021-02-09",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001362597",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2024-11-14",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "412160",
+   "name": "NM_177438.3(DICER1):c.5623G>A (p.Asp1875Asn)",
+   "gene": "DICER1",
+   "variant": "14:g.95090644C>T",
+   "context": "cancer",
+   "panel": "DICER1 and miRNA-Processing Gene VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2025-02-25",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA7330611/MONDO:0100216/024",
+   "priorSubmissions": [
+    {
+     "scv": "SCV004193440",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2023-07-04",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005379015",
+     "submitter": "GeneDx",
+     "evaluated": "2023-12-15",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005442400",
+     "submitter": "Hereditary Cancer Group, L\u2019Institut d'Investigaci\u00f3 Biom\u00e8dica de Bellvitge",
+     "evaluated": "2024-12-19",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "143501",
+   "name": "NM_001110792.2(MECP2):c.251C>T (p.Pro84Leu)",
+   "gene": "MECP2",
+   "variant": "X:g.154032369G>A",
+   "context": "neurodevelopmental",
+   "panel": "Rett and Angelman-like Disorders VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2021-10-26",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA170269/MONDO:0010726/016",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000188020",
+     "submitter": "RettBASE",
+     "evaluated": "2006-02-03",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "4742486",
+   "name": "NM_000545.8(HNF1A):c.618G>T (p.Trp206Cys)",
+   "gene": "HNF1A",
+   "variant": "12:g.120993611G>T",
+   "context": "metabolic",
+   "panel": "Monogenic Diabetes VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-06-11",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA386964399/MONDO:0015967/017",
+   "priorSubmissions": [
+    {
+     "scv": "SCV007412408",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2025-08-31",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "36454",
+   "name": "NM_000527.5(LDLR):c.1291G>C (p.Ala431Pro)",
+   "gene": "LDLR",
+   "variant": "19:g.11113382G>C",
+   "context": "hypercholesterolemia",
+   "panel": "Familial Hypercholesterolemia VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2022-08-28",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA023446/MONDO:0007750/013",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001422747",
+     "submitter": "Broad Center for Mendelian Genomics, Broad Institute of MIT and Harvard",
+     "evaluated": "2020-01-22",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "733403",
+   "name": "NM_000215.4(JAK3):c.938G>A (p.Gly313Glu)",
+   "gene": "JAK3",
+   "variant": "19:g.17841686C>T",
+   "context": "immune",
+   "panel": "Severe Combined Immunodeficiency Disease  VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-01-23",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA9302028/MONDO:0010938/121",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001285696",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2018-01-13",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002495811",
+     "submitter": "Center for Genomics, Ann and Robert H. Lurie Children's Hospital of Chicago",
+     "evaluated": "2022-01-27",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "234571",
+   "name": "NM_004360.5(CDH1):c.1057G>A (p.Glu353Lys)",
+   "gene": "CDH1",
+   "variant": "16:g.68812183G>A",
+   "context": "cancer",
+   "panel": "CDH1 VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2023-08-24",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA10577540/MONDO:0007648/007",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000279501",
+     "submitter": "GeneDx",
+     "evaluated": "2018-08-08",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001470478",
+     "submitter": "Quest Diagnostics Nichols Institute San Juan Capistrano",
+     "evaluated": "2019-12-09",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "232955",
+   "name": "NM_007294.4(BRCA1):c.74C>T (p.Pro25Leu)",
+   "gene": "BRCA1",
+   "variant": "17:g.43124023G>A",
+   "context": "cancer",
+   "panel": "ENIGMA BRCA1 and BRCA2 VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2025-05-23",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA10580713/MONDO:0700268/092",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000863640",
+     "submitter": "Foulkes Cancer Genetics LDI, Lady Davis Institute for Medical Research",
+     "evaluated": "2016-01-28",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000293941",
+     "submitter": "GeneDx",
+     "evaluated": "2016-02-09",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001550504",
+     "submitter": "Department of Pathology and Laboratory Medicine, Sinai Health System",
+     "evaluated": "2021-04-13",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001237777",
+     "submitter": "Brotman Baty Institute, University of Washington",
+     "evaluated": "2020-04-18",
+     "classification": ""
+    }
+   ]
+  },
+  {
+   "vcv": "1342957",
+   "name": "NM_000545.8(HNF1A):c.1544C>A (p.Thr515Lys)",
+   "gene": "HNF1A",
+   "variant": "12:g.120999310C>A",
+   "context": "metabolic",
+   "panel": "Monogenic Diabetes VCEP",
+   "assertion": "Benign",
+   "label": "B",
+   "approved": "2026-01-28",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA6832104/MONDO:0015967/017",
+   "priorSubmissions": [
+    {
+     "scv": "SCV004122110",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2023-10-25",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "353266",
+   "name": "NM_002185.5(IL7R):c.602A>G (p.Tyr201Cys)",
+   "gene": "IL7R",
+   "variant": "5:g.35873544A>G",
+   "context": "immune",
+   "panel": "Severe Combined Immunodeficiency Disease  VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-01-10",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA3232036/MONDO:0012163/119",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000457149",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2018-01-13",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "328518",
+   "name": "NM_000215.4(JAK3):c.649G>A (p.Val217Met)",
+   "gene": "JAK3",
+   "variant": "19:g.17842528C>T",
+   "context": "immune",
+   "panel": "Severe Combined Immunodeficiency Disease  VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-01-23",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA9302108/MONDO:0010938/121",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000411122",
+     "submitter": "Illumina Laboratory Services, Illumina",
+     "evaluated": "2018-01-13",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "141159",
+   "name": "NM_000546.5(TP53):c.1003C>T (p.Arg335Cys)",
+   "gene": "TP53",
+   "variant": "17:g.7670706G>A",
+   "context": "cancer",
+   "panel": "TP53 VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2025-02-06",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA000009/MONDO:0018875/009",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000211765",
+     "submitter": "GeneDx",
+     "evaluated": "2021-05-05",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005054355",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2023-11-14",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002530416",
+     "submitter": "Sema4, Sema4",
+     "evaluated": "2022-03-17",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV004823733",
+     "submitter": "All of Us Research Program, National Institutes of Health",
+     "evaluated": "2024-09-23",
+     "classification": "Uncertain Significance"
+    },
+    {
+     "scv": "SCV005878018",
+     "submitter": "ARUP Laboratories, Molecular Genetics and Genomics, ARUP Laboratories",
+     "evaluated": "2024-04-03",
+     "classification": "Uncertain Significance"
+    },
+    {
+     "scv": "SCV000691569",
+     "submitter": "Color Diagnostics, LLC DBA Color Health",
+     "evaluated": "2023-10-12",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "102737",
+   "name": "NM_000277.3(PAH):c.561G>C (p.Trp187Cys)",
+   "gene": "PAH",
+   "variant": "12:g.102855281C>G",
+   "context": "metabolic",
+   "panel": "Phenylketonuria VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2021-10-31",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA229626/MONDO:0009861/006",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000793084",
+     "submitter": "Counsyl",
+     "evaluated": "2017-08-02",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000119590",
+     "submitter": "DeBelle Laboratory for Biochemical Genetics, MUHC/MCH RESEARCH INSTITUTE",
+     "evaluated": "2014-03-19",
+     "classification": "not provided"
+    }
+   ]
+  },
+  {
+   "vcv": "383825",
+   "name": "NM_001040142.2(SCN2A):c.4782G>C (p.Trp1594Cys)",
+   "gene": "SCN2A",
+   "variant": "2:g.165386976G>C",
+   "context": "epilepsy",
+   "panel": "Epilepsy Sodium Channel VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2024-11-26",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA16603919/MONDO:0100038/068",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000851323",
+     "submitter": "Ambry Genetics",
+     "evaluated": "2016-11-01",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "644144",
+   "name": "NM_000051.4(ATM):c.8045C>G (p.Thr2682Ser)",
+   "gene": "ATM",
+   "variant": "11:g.108335003C>G",
+   "context": "cancer",
+   "panel": "Hereditary Breast, Ovarian and Pancreatic Cancer VCEP",
+   "assertion": "Pathogenic",
+   "label": "P",
+   "approved": "2026-06-19",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA382561906/MONDO:0700270/020",
+   "priorSubmissions": [
+    {
+     "scv": "SCV002076863",
+     "submitter": "Natera, Inc.",
+     "evaluated": "2021-01-04",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000937590",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2025-08-11",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV006072193",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2025-03-10",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "40733",
+   "name": "NM_005633.3(SOS1):c.3600C>G (p.Asp1200Glu)",
+   "gene": "SOS1",
+   "variant": "2:g.38986226G>C",
+   "context": "neurodevelopmental",
+   "panel": "RASopathy VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2019-06-27",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA297240/MONDO:0021060/004",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000854873",
+     "submitter": "Eurofins Ntd Llc (ga)",
+     "evaluated": "2017-07-21",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "435961",
+   "name": "NM_001164508.2(NEB):c.25463A>G (p.Lys8488Arg)",
+   "gene": "NEB",
+   "variant": "2:g.151485875T>C",
+   "context": "neuromuscular",
+   "panel": "Congenital Myopathies VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2024-08-07",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA1905697/MONDO:0018958/146",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000595950",
+     "submitter": "Genetic Services Laboratory, University of Chicago",
+     "evaluated": "2016-07-21",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000917875",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2018-06-11",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000975633",
+     "submitter": "GeneDx",
+     "evaluated": "2022-05-31",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000861951",
+     "submitter": "Eurofins Ntd Llc (ga)",
+     "evaluated": "2018-06-13",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV001525411",
+     "submitter": "Baylor Genetics",
+     "evaluated": "2019-08-30",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002083926",
+     "submitter": "Natera, Inc.",
+     "evaluated": "2020-02-19",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV003648890",
+     "submitter": "Ambry Genetics",
+     "evaluated": "2021-08-02",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV003810181",
+     "submitter": "Revvity Omics, Revvity",
+     "evaluated": "2023-11-15",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "846790",
+   "name": "NM_005026.5(PIK3CD):c.2296G>A (p.Glu766Lys)",
+   "gene": "PIK3CD",
+   "variant": "1:g.9722305G>A",
+   "context": "immune",
+   "panel": "Antibody Deficiencies VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2025-12-19",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA577485/MONDO:0014222/141",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001214280",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2025-06-01",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV006317538",
+     "submitter": "Revvity Omics, Revvity",
+     "evaluated": "2025-04-17",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "94363",
+   "name": "NM_001130987.2(DYSF):c.893T>G (p.Leu298Arg)",
+   "gene": "DYSF",
+   "variant": "2:g.71516184T>G",
+   "context": "neuromuscular",
+   "panel": "Limb Girdle Muscular Dystrophy VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-04-30",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA222218/MONDO:0015152/180",
+   "priorSubmissions": [
+    {
+     "scv": "SCV006315956",
+     "submitter": "Revvity Omics, Revvity",
+     "evaluated": "2025-02-04",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000112226",
+     "submitter": "Eurofins Ntd Llc (ga)",
+     "evaluated": "2013-03-05",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "42950",
+   "name": "NM_000257.4(MYH7):c.3169G>A (p.Gly1057Ser)",
+   "gene": "MYH7",
+   "variant": "14:g.23422256C>T",
+   "context": "cardiomyopathy",
+   "panel": "Cardiomyopathy VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2021-12-09",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA013436/MONDO:0005045/002",
+   "priorSubmissions": [
+    {
+     "scv": "SCV002502947",
+     "submitter": "AiLife Diagnostics, AiLife Diagnostics",
+     "evaluated": "2021-11-05",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV000579537",
+     "submitter": "Center for Human Genetics, University of Leuven",
+     "evaluated": "2017-02-09",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "801415",
+   "name": "NM_000156.6(GAMT):c.467C>A (p.Ala156Asp)",
+   "gene": "GAMT",
+   "variant": "19:g.1399019G>T",
+   "context": "metabolic",
+   "panel": "Cerebral Creatine Deficiency Syndromes VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2025-12-10",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA9043637/MONDO:0012999/026",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001135121",
+     "submitter": "Mendelics",
+     "evaluated": "2019-05-28",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002571922",
+     "submitter": "Women's Health and Genetics/Laboratory Corporation of America, LabCorp",
+     "evaluated": "2022-08-10",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005588542",
+     "submitter": "Ambry Genetics",
+     "evaluated": "2024-06-28",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV006079744",
+     "submitter": "Broad Center for Mendelian Genomics, Broad Institute of MIT and Harvard",
+     "evaluated": "2025-04-23",
+     "classification": "Uncertain Significance"
+    }
+   ]
+  },
+  {
+   "vcv": "993226",
+   "name": "NM_000527.5(LDLR):c.1567G>C (p.Val523Leu)",
+   "gene": "LDLR",
+   "variant": "19:g.11113743G>C",
+   "context": "hypercholesterolemia",
+   "panel": "Familial Hypercholesterolemia VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2024-01-27",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA034835/MONDO:0007750/013",
+   "priorSubmissions": [
+    {
+     "scv": "SCV001470529",
+     "submitter": "Quest Diagnostics Nichols Institute San Juan Capistrano",
+     "evaluated": "2019-12-13",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV005205806",
+     "submitter": "Amrita Institute of Medical Sciences and Research Centre, Amrita Vishwa Vidyapeetham",
+     "evaluated": "2023-08-03",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "1723651",
+   "name": "NM_002755.4(MAP2K1):c.125T>G (p.Leu42Arg)",
+   "gene": "MAP2K1",
+   "variant": "15:g.66435071T>G",
+   "context": "neurodevelopmental",
+   "panel": "RASopathy VCEP",
+   "assertion": "Likely Pathogenic",
+   "label": "P",
+   "approved": "2026-02-11",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA392929050/MONDO:0021060/045",
+   "priorSubmissions": [
+    {
+     "scv": "SCV002601198",
+     "submitter": "GeneDx",
+     "evaluated": "2022-05-09",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "240197",
+   "name": "NM_005633.3(SOS1):c.3322G>A (p.Asp1108Asn)",
+   "gene": "SOS1",
+   "variant": "2:g.38995147C>T",
+   "context": "neurodevelopmental",
+   "panel": "RASopathy VCEP",
+   "assertion": "Likely Benign",
+   "label": "B",
+   "approved": "2020-06-25",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA1624224/MONDO:0021060/004",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000966758",
+     "submitter": "Laboratory for Molecular Medicine, Mass General Brigham Personalized Medicine",
+     "evaluated": "2018-05-02",
+     "classification": "Uncertain significance"
+    }
+   ]
+  },
+  {
+   "vcv": "522564",
+   "name": "NM_006922.4(SCN3A):c.2443G>A (p.Asp815Asn)",
+   "gene": "SCN3A",
+   "variant": "2:g.165131366C>T",
+   "context": "epilepsy",
+   "panel": "Epilepsy Sodium Channel VCEP",
+   "assertion": "Benign",
+   "label": "B",
+   "approved": "2026-03-24",
+   "erepo": "https://erepo.genome.network/evrepo/ui/classification/CA1938952/MONDO:0100062/069",
+   "priorSubmissions": [
+    {
+     "scv": "SCV000746209",
+     "submitter": "OMIM",
+     "evaluated": "2020-09-01",
+     "classification": "Pathogenic"
+    },
+    {
+     "scv": "SCV002523930",
+     "submitter": "Laboratorio de Genetica e Diagnostico Molecular, Hospital Israelita Albert Einstein",
+     "evaluated": "2021-02-22",
+     "classification": "Uncertain significance"
+    },
+    {
+     "scv": "SCV002168618",
+     "submitter": "Labcorp Genetics (formerly Invitae), Labcorp",
+     "evaluated": "2025-05-22",
+     "classification": "Uncertain significance"
+    }
+   ]
+  }
+ ]
+}

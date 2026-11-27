@@ -12,7 +12,8 @@
       "skeletal": "Skeletal dysplasia",
       "renal": "Kidney / renal",
       "metabolic": "Metabolic disorder",
-      "cancer": "Cancer predisposition"
+      "cancer": "Cancer predisposition",
+      "neuromuscular": "Muscular dystrophy / myopathy"
     }
   },
   "hypercholesterolemia": ["HP:0003124", "HP:0003077", "HP:0001677", "HP:0002621"],
@@ -26,5 +27,6 @@
   "skeletal_dysplasia": ["HP:0000924", "HP:0002652", "HP:0003510"],
   "renal": ["HP:0000077", "HP:0000107", "HP:0012210"],
   "metabolic": ["HP:0001939", "HP:0003774", "HP:0000819"],
-  "cancer": ["HP:0002664", "HP:0006725"]
+  "cancer": ["HP:0002664", "HP:0006725"],
+  "neuromuscular": ["HP:0003560", "HP:0003701", "HP:0003236", "HP:0003198"]
 }

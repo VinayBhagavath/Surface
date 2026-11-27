@@ -21,4 +21,5 @@ export const CLINICAL_CONTEXT_OPTIONS: ClinicalContextOption[] = [
   { value: "renal", label: "Kidney / renal" },
   { value: "metabolic", label: "Metabolic disorder" },
   { value: "cancer", label: "Cancer predisposition" },
+  { value: "neuromuscular", label: "Muscular dystrophy / myopathy" },
 ];

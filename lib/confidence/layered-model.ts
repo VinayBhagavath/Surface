@@ -165,7 +165,7 @@ export function computeLayeredConfidence(input: LayeredConfidenceInput): Confide
     const gp = genePrior?.value ?? 0.4;
     const ve = variantEffect?.value ?? 0.4;
     const cs = crossSpecies?.value ?? 0.2;
-    const overallValue = clamp(0.25 * gp + 0.4 * ve + 0.35 * cs);
+    const overallValue = overallScore({ genePrior, variantEffect, crossSpecies });
     const lab = label(overallValue);
     const gateSuppressed = (mechanismGate?.value ?? 1) < 0.4 && input.crossSpecies && crossSpeciesRaw(input.crossSpecies) >= 0.5;
     overall = {
@@ -181,6 +181,15 @@ export function computeLayeredConfidence(input: LayeredConfidenceInput): Confide
   }
 
   return { genePrior, variantEffect, mechanismGate, crossSpecies, overall };
+}
+
+/** The numeric overall score behind the label (layer weights 0.25 / 0.40 / 0.35;
+ *  missing layers take their neutral defaults). Exported for evaluation scripts. */
+export function overallScore(p: Pick<ConfidencePipelineState, "genePrior" | "variantEffect" | "crossSpecies">): number {
+  const gp = p.genePrior?.value ?? 0.4;
+  const ve = p.variantEffect?.value ?? 0.4;
+  const cs = p.crossSpecies?.value ?? 0.2;
+  return clamp(0.25 * gp + 0.4 * ve + 0.35 * cs);
 }
 
 function round(n: number): number {
