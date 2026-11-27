@@ -5,17 +5,14 @@
 // returns parsed JSON otherwise. A real query that returns an empty *result*
 // is NOT an error — that's the connector's job to express as `found: false`.
 
+import { metric } from "./telemetry";
+
 export class HttpError extends Error {
-  constructor(
-    public status: number,
-    public url: string,
-    public body: string,
-  ) {
-    super(`HTTP ${status} for ${url}: ${body.slice(0, 200)}`);
+  constructor(public status: number, public retryAfterMs = 0) {
+    super(`Upstream HTTP ${status}`);
     this.name = "HttpError";
   }
 }
-
 export type FetchJsonOptions = {
   method?: "GET" | "POST";
   headers?: Record<string, string>;
@@ -40,41 +37,34 @@ export async function fetchJson<T = unknown>(
     retryDelayMs = 600,
   } = opts;
 
-  let lastErr: unknown;
-  for (let attempt = 0; attempt <= retries; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
+  for (let attempt = 0; ; attempt++) {
+    const signal = AbortSignal.timeout(timeoutMs);
+    let delay = Math.random() * Math.min(10_000, retryDelayMs * 2 ** attempt);
     try {
-      const res = await fetch(url, { method, headers, body, signal: controller.signal });
-      clearTimeout(timer);
-      const text = await res.text();
-
+      const res = await fetch(url, { method, headers, body, signal });
       if (!res.ok) {
-        const transient = res.status >= 500 || res.status === 429;
-        if (transient && attempt < retries) {
-          await sleep(retryDelayMs * (attempt + 1));
-          continue;
-        }
-        throw new HttpError(res.status, url, text);
+        const hint = res.headers.get("Retry-After");
+        const ms = hint && !Number.isNaN(Number(hint)) ? Number(hint) * 1000 : Date.parse(hint ?? "") - Date.now();
+        await res.body?.cancel();
+        throw new HttpError(res.status, Number.isFinite(ms) ? Math.max(0, ms) : 0);
       }
-
+      const text = await res.text(); // deadline covers headers AND body
       if (!text) return undefined as T;
-      try {
-        return JSON.parse(text) as T;
-      } catch {
-        throw new Error(`Invalid JSON from ${url}: ${text.slice(0, 200)}`);
+      try { return JSON.parse(text) as T; }
+      catch { throw new Error("Upstream returned invalid JSON"); }
+    } catch (error) {
+      metric("ApiFailure");
+      if (signal.aborted) metric("ApiTimeout");
+      if (attempt >= retries) throw error;
+      if (error instanceof HttpError) {
+        if (error.status < 500 && ![408, 429].includes(error.status)) throw error;
+        if (error.retryAfterMs > 10_000) throw error; // let the durable scheduler wait
+        delay = Math.max(delay, error.retryAfterMs);
       }
-    } catch (err) {
-      clearTimeout(timer);
-      if (err instanceof HttpError) throw err; // already decided not to retry
-      lastErr = err; // network/abort/parse error
-      if (attempt < retries) {
-        await sleep(retryDelayMs * (attempt + 1));
-        continue;
-      }
+      metric("ApiRetry");
+      await sleep(delay);
     }
   }
-  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 /** Build a query string from a record, skipping null/undefined. */

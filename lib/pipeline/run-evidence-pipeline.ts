@@ -35,12 +35,13 @@ import {
   synthesis,
   researchGeneMechanism,
 } from "@/lib/grok";
+import { metric, trace } from "@/lib/telemetry";
 import { webSearchEnabled } from "@/lib/env";
 import {
   computeLayeredConfidence,
   type LayeredConfidenceInput,
 } from "@/lib/confidence/layered-model";
-import { saveOutput, saveSnapshot, registerWatch, type WatchSnapshot } from "@/lib/store";
+import { commitOutput, getOutput, type WatchEntry, type WatchSnapshot } from "@/lib/store";
 import { BRIEF_URL_BASE, WATCH_CRON } from "@/lib/pipeline/config";
 import type {
   AcmgRow,
@@ -71,6 +72,16 @@ export async function runEvidencePipeline(
   const { runStep, publish } = deps;
   const briefBase = deps.briefUrlBase ?? BRIEF_URL_BASE;
   const briefUrl = `${briefBase}/${input.runId}`;
+
+  const persist = (step: string, output: RunOutput, watch?: { entry: WatchEntry; snapshot: WatchSnapshot }) =>
+    runStep(step, () => trace(input.runId, undefined, async () => {
+      const first = await commitOutput(input.runId, output, watch);
+      metric(first ? "Committed" : "DuplicateCommit");
+      if (first) return output;
+      const existing = await getOutput(input.runId);
+      if (!existing) throw new Error("Missing committed output");
+      return existing;
+    }));
 
   const fragments: EvidenceFragment[] = [];
   const trajectory: string[] = [];
@@ -108,10 +119,10 @@ export async function runEvidencePipeline(
 
   if (!gene || !vepFrag.found) {
     const out = buildUnresolvedOutput(input);
-    await runStep("save-unresolved", async () => (await saveOutput(input.runId, out), null));
+    const saved = await persist("save-unresolved", out);
     await emitNarration("n-unresolved", "I couldn't resolve this variant to a gene, so I can't investigate further — please double-check the notation.");
     await publish("c-unresolved", { type: "complete", briefUrl });
-    return out;
+    return saved;
   }
   await emitNarration(
     "n-vep",
@@ -146,11 +157,11 @@ export async function runEvidencePipeline(
   // ── Early-exit check (Step after 0/1/2) ────────────────────────────────────
   if (mv.parsed.alreadyClassified || mv.parsed.gnomadCommon) {
     const out = buildEarlyExitOutput(input, gene, mv.parsed, fragments, computeLayeredConfidence(ci));
-    await runStep("save-early", async () => (await saveOutput(input.runId, out), null));
+    const saved = await persist("save-early", out);
     await emitNarration("n-early", earlyNarration(mv.parsed));
     await emitPipeline("p-early", out.evidenceCard.pipeline);
     await publish("c-early", { type: "complete", briefUrl });
-    return out;
+    return saved;
   }
   await emitNarration("n-no-human", "No conclusive human-only answer — checking what's known in mice.");
 
@@ -191,8 +202,8 @@ export async function runEvidencePipeline(
     const research = await runStep("grok-mech-research", async () => {
       try {
         return await researchGeneMechanism({ geneSymbol: gene, clinicalContext: input.clinicalContext });
-      } catch (e) {
-        console.warn("[pipeline] mechanism research failed:", (e as Error).message);
+      } catch {
+        console.warn("[pipeline] optional mechanism research unavailable");
         return null;
       }
     });
@@ -412,7 +423,7 @@ export async function runEvidencePipeline(
   };
   const out: RunOutput = { evidenceCard, doctorBrief };
 
-  await runStep("save-output", async () => (await saveOutput(input.runId, out), null));
+  let watch: { entry: WatchEntry; snapshot: WatchSnapshot } | undefined;
 
   // ── Watcher registration ───────────────────────────────────────────────────
   if (deps.registerWatcher !== false) {
@@ -427,27 +438,18 @@ export async function runEvidencePipeline(
       overall,
       takenAt: generatedAt,
     };
-    await runStep("save-snapshot", async () => (await saveSnapshot(snapshot), null));
-    await runStep("register-watch", async () =>
-      (await registerWatch({
-        runId: input.runId,
-        variant: input.variant,
-        geneSymbol: gene,
-        clinicalContext: input.clinicalContext,
-        intervalCron: WATCH_CRON,
-        registeredAt: generatedAt,
-        lastCheckedAt: null,
-        lastResult: null,
-        changeFound: false,
-      }),
-      null),
-    );
+    watch = { snapshot, entry: {
+      runId: input.runId, variant: input.variant, geneSymbol: gene,
+      clinicalContext: input.clinicalContext, intervalCron: WATCH_CRON, registeredAt: generatedAt,
+      lastCheckedAt: null, lastResult: null, changeFound: false,
+    } };
   }
+  const saved = await persist("commit-result", out, watch);
 
-  await emitNarration("n-synth", syn.plainLanguageSummary);
-  await emitPipeline("p-final", pipeline);
+  await emitNarration("n-synth", saved.evidenceCard.plainLanguageSummary);
+  await emitPipeline("p-final", saved.evidenceCard.pipeline);
   await publish("c-complete", { type: "complete", briefUrl });
-  return out;
+  return saved;
 }
 
 // ── helpers ───────────────────────────────────────────────────────────────────

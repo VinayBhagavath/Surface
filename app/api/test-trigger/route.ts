@@ -8,11 +8,18 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { inngest } from "@/inngest/client";
+import { submit, SubmissionError } from "@/lib/submit";
 import { DEMO_VARIANTS, demoById } from "@/lib/demo-variants";
 
 export const dynamic = "force-dynamic";
 
-function respond(runId: string, variant: string, clinicalContext: string) {
+async function respond(runId: string, variant: string, clinicalContext: string) {
+  try {
+    await submit({ runId, variant, clinicalContext });
+  } catch (err) {
+    if (err instanceof SubmissionError) return NextResponse.json({ error: err.message }, { status: err.status });
+    return NextResponse.json({ error: "Submission unavailable. Retry with the same run ID." }, { status: 503 });
+  }
   return NextResponse.json({
     ok: true,
     runId,
@@ -45,8 +52,7 @@ export async function GET(req: NextRequest) {
     variant = sp.get("variant") ?? DEMO_VARIANTS[0].variant;
     clinicalContext = sp.get("context") ?? DEMO_VARIANTS[0].clinicalContext;
   }
-  const runId = sp.get("runId") ?? `run-${Date.now()}`;
-  await inngest.send({ name: "vus.evidence.requested", data: { runId, variant, clinicalContext } });
+  const runId = sp.get("runId") ?? crypto.randomUUID();
   return respond(runId, variant, clinicalContext);
 }
 
@@ -58,7 +64,6 @@ export async function POST(req: NextRequest) {
   };
   const variant = body.variant ?? DEMO_VARIANTS[0].variant;
   const clinicalContext = body.clinicalContext ?? DEMO_VARIANTS[0].clinicalContext;
-  const runId = body.runId ?? `run-${Date.now()}`;
-  await inngest.send({ name: "vus.evidence.requested", data: { runId, variant, clinicalContext } });
+  const runId = body.runId ?? crypto.randomUUID();
   return respond(runId, variant, clinicalContext);
 }

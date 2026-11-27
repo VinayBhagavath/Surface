@@ -121,7 +121,9 @@ export default function IntakePage() {
     setFileName("");
   }
 
-  function analyze() {
+  const attempt = React.useRef<{ key: string; id: string } | null>(null);
+
+  async function analyze() {
     if (selectedIdx == null) return;
     const v = annotated[selectedIdx];
     if (!v?.found) {
@@ -132,10 +134,18 @@ export default function IntakePage() {
       toast.error("Choose what you're testing for.");
       return;
     }
-    const runId = crypto.randomUUID();
+    const key = JSON.stringify([v.query, context]);
+    if (attempt.current?.key !== key) attempt.current = { key, id: crypto.randomUUID() };
+    const runId = attempt.current.id;
     setLaunching(true);
     // Fire the real pipeline (Inngest + Watcher); the live session subscribes to it.
-    startRun({ runId, variant: v.query, clinicalContext: context }).catch(() => {});
+    try {
+      await startRun({ runId, variant: v.query, clinicalContext: context });
+    } catch {
+      setLaunching(false);
+      toast.error("Submission could not be confirmed. Retry to check the same run.");
+      return;
+    }
     const q = new URLSearchParams({ live: "1", variant: v.query, context });
     if (v.gene) q.set("gene", v.gene);
     router.push(`/session/${runId}?${q.toString()}`);

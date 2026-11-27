@@ -16,8 +16,7 @@ import {
   getOutput,
   getSnapshot,
   listWatch,
-  saveOutput,
-  saveSnapshot,
+  commitRecheck,
   updateWatch,
   type WatchEntry,
 } from "@/lib/store";
@@ -88,19 +87,19 @@ async function recheckOne(
   );
 
   await step.run(`watch-save-${entry.runId}`, async () => {
-    await saveSnapshot({
+    const nextSnapshot = {
       ...snap,
       clinvarSignificance: newSig,
       impcMpTermIds: mpTermIds.length ? mpTermIds : snap.impcMpTermIds,
       impcPhenotypeCount: phenotypeCount,
       takenAt: checkedAt,
-    });
-    await updateWatch(entry.runId, { lastCheckedAt: checkedAt, lastResult: `update found: ${note}`, changeFound: true });
+    };
+    const patch = { lastCheckedAt: checkedAt, lastResult: `update found: ${note}`, changeFound: true };
 
     const existing = await getOutput(entry.runId);
     if (existing) {
       const updateBlock = `Update (${checkedAt}): ${note}. ${spoken}`;
-      await saveOutput(entry.runId, {
+      await commitRecheck(snap, nextSnapshot, patch, {
         evidenceCard: {
           ...existing.evidenceCard,
           plainLanguageSummary: `${existing.evidenceCard.plainLanguageSummary}\n\n${updateBlock}`,
@@ -123,7 +122,7 @@ async function recheckOne(
 }
 
 export const watcher = inngest.createFunction(
-  { id: "vus-watcher", name: "VUS Watcher (live re-check)" },
+  { id: "vus-watcher", name: "VUS Watcher (live re-check)", concurrency: 1 },
   // Two triggers: the production cron cadence, plus an on-demand event so the
   // re-check can be forced during a demo (or tested) without waiting for the cron.
   [{ cron: WATCH_CRON }, { event: "vus.watch.recheck" }],

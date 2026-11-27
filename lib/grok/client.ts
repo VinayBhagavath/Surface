@@ -178,7 +178,6 @@ export async function callGrokJSON<T>(
     { role: "user", content: user },
   ];
 
-  let lastErr: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     const content = reasoning
       ? await reasoningResponse(
@@ -203,14 +202,13 @@ export async function callGrokJSON<T>(
     try {
       return schema.parse(JSON.parse(extractJson(content)));
     } catch (e) {
-      lastErr = e;
       const correction = `That response did not match the required schema (${(e as Error).message}). Return ONLY corrected JSON, nothing else.`;
       input.push({ role: "assistant", content }, { role: "user", content: correction });
       messages.push({ role: "assistant", content }, { role: "user", content: correction });
     }
   }
   throw new Error(
-    `Grok JSON (${label}) did not validate after retry: ${(lastErr as Error)?.message ?? lastErr}`,
+    `Grok JSON (${label}) did not validate after retry`,
   );
 }
 

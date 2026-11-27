@@ -18,3 +18,31 @@ describe("Watcher concurrency", () => {
     expect((await listWatch()).find(e => e.runId === "patch")).toMatchObject({ changeFound: true, lastResult: "updated" });
   });
 });
+
+import { commitOutput, getJobState, getOutput, getSnapshot, reserveJob, transitionJob, sweepJobs } from "./store";
+import type { RunOutput } from "./types";
+
+it("binds one payload and makes the first result, snapshot and watch visible together", async () => {
+  const id = crypto.randomUUID();
+  const reservations = await Promise.all(Array.from({ length: 12 }, () => reserveJob(id, "same")));
+  expect(reservations.filter(x => x === "new")).toHaveLength(1);
+  expect(await reserveJob(id, "different")).toBe("conflict");
+  const snapshot = { runId: id, variant: "test", geneSymbol: "TEST", mouseGeneSymbol: null,
+    clinvarSignificance: null, impcPhenotypeCount: 0, impcMpTermIds: [], overall: "low" as const, takenAt: "t0" };
+  const out = { doctorBrief: { runId: id } } as RunOutput;
+  const results = await Promise.all(Array.from({ length: 12 }, () => commitOutput(id, out, { entry: entry(id), snapshot })));
+  expect(results.filter(Boolean)).toHaveLength(1);
+  expect(await getOutput(id)).toEqual(out);
+  expect(await getSnapshot(id)).toEqual(snapshot);
+  expect((await listWatch()).filter(e => e.runId === id)).toHaveLength(1);
+  expect(await transitionJob(id, "failed")).toBe("completed");
+});
+it("expires an interrupted job and fences a late result", async () => {
+  const id = crypto.randomUUID();
+  await reserveJob(id, "abc");
+  await transitionJob(id, "active");
+  await sweepJobs(Date.now() + 3 * 3600_000);
+  expect(await getJobState(id)).toBe("failed");
+  await expect(commitOutput(id, {} as RunOutput)).rejects.toThrow("failed");
+  expect(await getOutput(id)).toBeNull();
+});

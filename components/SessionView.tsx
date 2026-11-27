@@ -89,7 +89,30 @@ export function SessionView({
   clinicalContext?: string;
   gene?: string;
 }) {
-  const { fragments, pipeline, narrations, complete } = useEvidenceRun(runId, { source: "live" });
+  const { fragments, pipeline, narrations, complete: streamedComplete } = useEvidenceRun(runId, { source: "live" });
+
+  const [terminal, setTerminal] = React.useState<"completed" | "failed" | null>(null);
+  const complete = streamedComplete || terminal === "completed";
+  React.useEffect(() => {
+    if (complete || terminal) return;
+    const abort = new AbortController();
+    let timer: ReturnType<typeof setTimeout>;
+    async function poll() {
+      try {
+        const res = await fetch(`/api/jobs/${encodeURIComponent(runId)}`, { signal: abort.signal });
+        if (res.ok) {
+          const { state } = await res.json();
+          if (state === "completed" || state === "failed") {
+            if (!abort.signal.aborted) setTerminal(state);
+            return;
+          }
+        }
+      } catch { /* A transient status-read failure is retried below. */ }
+      if (!abort.signal.aborted) timer = setTimeout(poll, 5000);
+    }
+    void poll();
+    return () => { abort.abort(); clearTimeout(timer); };
+  }, [runId, complete, terminal]);
 
   const statuses = stageStatuses({ fragments, pipeline, complete });
 
@@ -184,6 +207,12 @@ export function SessionView({
     if (gene) p.set("gene", gene);
     return `/brief/${runId}?${p.toString()}`;
   })();
+
+  if (terminal === "failed") {
+    return <main className="mx-auto max-w-xl p-10"><h1 className="text-2xl">Investigation stopped</h1>
+      <p className="my-4">The research run reached its retry or time limit. You can start a new investigation.</p>
+      <Link href="/" className="underline">Return to upload</Link></main>;
+  }
 
   return (
     <main className="min-h-screen bg-background">
