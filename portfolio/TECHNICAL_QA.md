@@ -46,15 +46,15 @@ The HTTP wrapper uses bounded jittered retries and deadlines. Permanent HTTP 400
 
 ### How representative is the crash result?
 
-Two local SIGKILL and restart trials measured 4.218 seconds for a short job and 5.853 seconds for a full research job with a snapshot and Watcher. Each interval includes redelivery and visibility through a polling sampler. Redis and the Inngest dev server kept running. The test does not measure loss of an AWS availability zone or failure of the orchestration database.
+Five SIGKILL-and-restart drills per path: the only worker died mid-job, and the result became visible 5.52 s (median, range 5.50–5.53) later on the full path and 4.20 s on the short path. A harder drill killed one of two replicas after 30 of 100 burst jobs and started a replacement 10 s later: 500/500 jobs completed across five drills, every report bundle verified in Redis, zero duplicate commits, p95 15.3 s versus 14.0 s without a failure. Redis and the Inngest dev server kept running. The drills do not measure loss of an availability zone or of the orchestration database.
 
 ### What was the real bottleneck?
 
-At cap five, one, two and four replicas averaged 3.04, 2.86 and 2.87 full-path jobs/s respectively. Two replicas at cap twelve averaged 6.15 jobs/s. The Watcher scan also amplified network latency through per-row GETs. The measured scan change replaced 269 requests with four, and median latency fell from 123.6 to 4.0 ms. The full live case spent much longer in external calls than in storing its result.
+The Inngest step-concurrency cap. At cap 5, one, two and four replicas completed 2.97, 3.03 and 3.03 full-path jobs/s while worker CPU climbed from 48% to 85%, and queue p95 sat near 30 s. Two replicas at cap 12 completed 6.94 jobs/s (2.29×), with p95 down 55% (31.2 → 14.0 s) and queue p95 0.4 s. The Watcher scan was a second, separate bottleneck: one REST round trip per entry. Batching cut 10,000 entries from 10,001 requests to 42 and from 4.4 s to 96 ms.
 
 ### How were timings and resource use measured?
 
-The harness polls Redis state about every 120 ms and records submission timestamps per job. Throughput divides completed jobs by the trial's wall time. Application logs provide queue latency, retry counts and commits. Docker stats samples aggregate worker CPU and RSS-like memory usage. One fully used core is 100% CPU. Short trials provide sparse samples. The charts use the mean of two trial statistics and do not imply a pooled percentile or confidence interval.
+The harness polls Redis state about every 120 ms and records submission timestamps per job. Throughput divides completed jobs by the trial's wall time. Worker EMF logs provide queue latency, per-stage timings, retry counts and commits; docker stats samples aggregate worker CPU and memory. Each configuration ran with 5 seeds in a block-randomized order, with the Inngest dev server recreated before each trial, and tables report the mean of per-trial statistics ± the 95% t-interval. The first 5-seed campaign was thrown away after the dev server grew to 6.6 GiB and 500% CPU: later trials would have measured its accumulated history, not the system.
 
 ### What can CloudWatch see?
 
@@ -64,6 +64,22 @@ The template ingests Embedded Metric Format records from stdout, plus ALB health
 
 The template fixes steady state at two tasks, bounds rolling deployment to three, and sets seven-day log retention. It reuses existing network egress. Variable costs still include model calls, ALB traffic, logging and Redis. The checked-in runbook includes teardown. No AWS resources were provisioned for this portfolio.
 
-### Could you backtest against later reclassifications?
+### Did you backtest against later reclassifications?
 
-SGCA p.Ala107Val had uncertain submissions before a ClinGen expert panel classified it as likely pathogenic for recessive limb-girdle muscular dystrophy. A valid historical evaluation needs dated datasets, literature and a model whose knowledge cannot include the eventual label. The current live pipeline lacks these controls, so retrospective accuracy remains unmeasured.
+Yes, label-blinded. 40 development and 33 held-out variants (no shared genes) that were uncertain or conflicting in ClinVar before a ClinGen expert panel classified them. The shipped score reached AUROC 0.76 and 0.80. The gene-constraint layer alone scored 0.31 and 0.34, below chance, because every cohort variant already sits in an established disease gene. A variant-led weighting frozen after development raised held-out AUROC to 0.93 (paired 95% CI for the gain +0.02 to +0.28). It matches AlphaMissense (0.95) and REVEL (0.97) and does not beat them. Details: docs/BACKTEST.md.
+
+### How did you keep the model from just remembering the answer?
+
+Three controls. ClinVar is masked at the step boundary, so the classification never reaches the early-exit check, the model or the stored evidence. The model calls that feed the score (predictor reading, mechanism gate, cross-species relevance, gene-mechanism Live Search) receive the gene symbol, consequence class, scores and phenotypes, never the variant ID, HGVS or protein change; you can't recall a variant you can't name. Literature and prose synthesis are skipped because they can't change the score. What remains is gene-level knowledge, which the production system legitimately uses, and predictor training/calibration overlap, which is stated in the protocol.
+
+### How do I know you didn't tune on the test set?
+
+The protocol and the development cohort were committed (9cdb97d) before any variant was scored. After the development run, the candidate weights and the held-out selection rule were committed (6e57ad7) before the held-out cohort existed, and the held-out cohort (ca94d33) before its first score. The one deviation, 33 instead of 40 held-out variants because the gene-disjoint pool ran out, is recorded.
+
+### Why not just ship REVEL?
+
+On ranking alone you nearly could, and the backtest says so. Surface's contribution is the explanation around the number: whether a mouse knockout can model this mechanism, which evidence disagrees, and what result would change the call. The mechanism gate was the one gene-level component that improved ranking in both sets (+0.03, +0.06).
+
+### Why did the featured SGCA case score low?
+
+REVEL 0.86 pointed to damage, but AlphaMissense 0.47 was ambiguous, and gnomAD constraint gave SGCA a low gene prior (0.30) because it causes recessive disease: losing one copy is tolerated in the population. The panel's likely pathogenic call rested on patient data Surface does not see. It was named before the backtest, so it stays in the portfolio as a miss.

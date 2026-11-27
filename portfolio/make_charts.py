@@ -106,18 +106,18 @@ ax.grid(axis="y", visible=False)
 save(fig, "throughput.png")
 
 # ── 4. p95 latency under injected faults ────────────────────────────────────
-fig, ax = plt.subplots(figsize=(4.3, 2.0))
+fig, ax = plt.subplots(figsize=(4.6, 1.65))
 rates = [0, 10, 20, 30]
 for traffic_rows, label, color in [(full, "Full research path", ORANGE)]:
     ms = [[r["p95Ms"] / 1000 for r in traffic_rows if (r["replicas"], r["concurrency"], r["traffic"], r["rate"]) == (2, 12, "steady", x)] for x in rates]
     ax.errorbar(rates, [mean(v) for v in ms], yerr=[ci(v) for v in ms], color=color, marker="o",
                 markersize=5, linewidth=2, capsize=3)
     for x, v in zip(rates, ms):
-        ax.text(x, mean(v) + ci(v) + 0.4, f"{mean(v):.1f} s", ha="center", fontsize=8, color=INK)
+        ax.text(x, mean(v) + ci(v) + 0.6, f"{mean(v):.1f} s", ha="center", fontsize=8, color=INK)
 ax.set_xticks(rates, [f"{x}%" for x in rates])
 ax.set_xlabel("Share of jobs whose first VEP call returns 429/500 (2 replicas, cap 12, steady)")
 ax.set_ylabel("p95 job latency (s)")
-ax.set_ylim(0, None)
+ax.set_ylim(0, 16)
 save(fig, "faults.png")
 
 # ── 5. Replica-loss drill telemetry ─────────────────────────────────────────
@@ -138,16 +138,16 @@ for ax in (a1, a2):
     ax.axvline(0, color=INK, linewidth=1)
     ax.axvline(restart, color=SUB, linewidth=1, linestyle=(0, (3, 3)))
 a1.text(0.3, a1.get_ylim()[1] * 0.92, "worker killed", fontsize=7.5, color=INK, va="top")
-a1.text(restart + 0.3, a1.get_ylim()[1] * 0.92, "replacement starts", fontsize=7.5, color=SUB, va="top")
+a1.text(restart - 0.3, a1.get_ylim()[1] * 0.92, "replacement\nstarts", fontsize=7.5, color=SUB, va="top", ha="right")
 a1.set_ylabel("completions / s", fontsize=8)
 a2.set_ylabel("jobs in flight", fontsize=8)
 a2.set_xlabel("seconds relative to kill (1 of 2 replicas, 100-job burst, cap 12)")
-a1.legend(frameon=False, fontsize=7.5, loc="upper right")
+a1.legend(frameon=False, fontsize=7.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2)
 save(fig, "drill.png")
 
 # ── 6. Watcher scan scaling ─────────────────────────────────────────────────
 scan = json.loads((E / "watch-scan.json").read_text())["sizes"]
-fig, ax = plt.subplots(figsize=(4.0, 2.0))
+fig, ax = plt.subplots(figsize=(4.6, 1.65))
 for label, name, color in [("v1", "Original: one GET per entry", BLUE), ("v2", "Batched MGET (256/request)", ORANGE)]:
     xs = [s["entries"] for s in scan]
     ys = [median(t["ms"] for t in s["trials"] if t["label"] == label) for s in scan]
@@ -160,11 +160,11 @@ ax.minorticks_off()
 ax.set_xlim(scan[0]["entries"] * 0.8, scan[-1]["entries"] * 2.2)
 ax.set_xlabel("Watcher entries (median of paired trials)")
 ax.set_ylabel("scan time (ms, log)")
-ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+ax.legend(frameon=False, fontsize=7.5, loc="lower right")
 save(fig, "watch_scan.png")
 
 # ── 7. Live upstream stage latency across real backtest jobs ────────────────
-live = [r for r in runs.values() if r["exit"] == "scored"]
+live = [r for r in rows("backtest/runs.jsonl") + rows("backtest/heldout-runs.jsonl") if r["exit"] == "scored"]
 names = {"step0-vep": "VEP annotation", "step1-constraint": "gnomAD constraint", "step2-myvariant": "MyVariant / dbNSFP",
          "step2-conservation": "Ensembl conservation", "grok-predictor": "Grok predictor read",
          "grok-mech-research": "Grok Live Search (mechanism)", "grok-gate": "Grok mechanism gate",

@@ -22,9 +22,32 @@ step — and can **speak those thoughts aloud in the Grok voice**.
 
 ---
 
-## Portfolio and validation
+## Results at a glance
 
-The four-page [technical portfolio](portfolio/Surface_Portfolio.pdf) follows a verified KCNQ1 case from upload to Doctor Brief. The [case study](docs/CASE_STUDY.md), [engineering decisions](docs/ENGINEERING_DECISIONS.md), [requirements and tests](docs/VALIDATION.md) and [benchmark results](docs/PERFORMANCE.md) provide the supporting evidence. The [ECS deployment](docs/ECS.md) is prepared for a separately authorized release.
+Surface began as a two-person hackathon prototype. This repository extends it into a
+measured system: a label-blinded scientific backtest, distributed-correctness fixes with
+regression tests, fault drills and a 5-seed load study. The four-page
+[technical portfolio](portfolio/Surface_Portfolio.pdf) summarizes it.
+
+| Area | Measured result | Evidence |
+|---|---|---|
+| Scientific backtest | 73 VUS later resolved by ClinGen expert panels, ClinVar masked, model blind to variant ID: shipped score AUROC 0.76 / 0.80 (dev / held-out genes). Diagnosed an anti-predictive gene-constraint layer (0.31 / 0.34); a variant-led weighting frozen after dev reached **0.93** on held-out genes (paired Δ +0.14, 95% CI +0.02 to +0.28). Matches, does not beat, AlphaMissense/REVEL | [BACKTEST.md](docs/BACKTEST.md) |
+| Lost-update race | 32 same-turn Watcher registrations: 1 retained before, 32 after (Redis `SADD` + `EVAL`) | `lib/store.test.ts` |
+| Exactly one report per run | 12 racing commits → 1 winner; a dropped Redis reply replays without overwriting | `lib/store.test.ts` (Redis integration) |
+| Crash recovery | Worker killed mid-job: visible result in 5.5 s median (n=5). One of two replicas killed mid-burst: **500/500** jobs completed, 0 duplicate commits (n=5) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
+| Bottleneck | 1, 2, 4 replicas at cap 5: 2.97–3.03 jobs/s (flat). Inngest step cap 5 → 12: **2.29×** throughput (3.03 → 6.94 jobs/s), **55%** lower p95 (31.2 → 14.0 s) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
+| Watcher scan | 10,000 entries: 10,001 → 42 REST requests, 4,437 → 96 ms (**46×**) | `tests/distributed/watch-bench.ts` |
+| Load study size | 96 trials, 8,510 completed synthetic jobs + 851 idempotent duplicates; 5 seeds per configuration, block-randomized, fresh orchestrator per trial | `portfolio/evidence/*.jsonl` |
+| Deployment | Linux/arm64 image runs as UID 1000; `infra/ecs.yaml` passes cfn-lint; budget-guarded [smoke test](scripts/aws/smoke-test.sh) prepared. **AWS not provisioned.** | [ECS.md](docs/ECS.md) |
+
+Design rationale, including the alternatives rejected, is in [TRADEOFFS.md](docs/TRADEOFFS.md).
+Requirements-to-test traceability is in [VALIDATION.md](docs/VALIDATION.md).
+
+**Attribution.** The original prototype has two authors; Vinay Bhagavath wrote the research
+engine (6e6e6ff), literature search, and later voice and result-view work. The portfolio
+extension (allele pinning, atomic persistence, fault drills, load study, backtest) was
+built with AI coding assistants (Codex, then Claude Code) under his direction; git history
+records each change.
 
 ## The experience (one clean, live flow)
 
@@ -141,9 +164,12 @@ store.
 
 ## Example VCF files (verified live VUS)
 
-Upload-ready single-variant fixtures in `public/samples/`. Each is a real rsID
-checked live against ClinVar (uncertain significance, not early-exit) and Ensembl
-VEP. Pick the matching **"What is this testing for?"** option on intake.
+Upload-ready single-variant fixtures in `public/samples/`. The VCF records are synthetic
+carriers of real alleles. Pick the matching **"What is this testing for?"** option on intake.
+ClinVar status changes over time: the November 2026 allele audit in
+[CASE_STUDY.md](docs/CASE_STUDY.md) found that LDLR `rs879254403` spans two alleles, and the
+T>C (p.Phe32Ser) allele in this file now has conflicting classifications. Outcomes in the last
+column are historical demo observations; KCNQ1 is the verified live case.
 
 | File | Variant | Testing for | What you'll see |
 | --- | --- | --- | --- |
@@ -164,9 +190,16 @@ VEP. Pick the matching **"What is this testing for?"** option on intake.
 | `pnpm build` | production build |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm lint` | ESLint (incl. React Compiler hook rules) |
-| `pnpm test` | confidence-model + VCF unit tests (Vitest) |
+| `pnpm test` | Vitest: confidence model, VCF, store races, submission, HTTP retry, model-output validation |
 | `pnpm connectors` | live public-connector smoke tests |
 | `pnpm capture <id>` | run the real pipeline locally (dev/debug tooling) |
+| `python3 -I scripts/backtest/build_cohort.py <erepo.tabbed.txt>` | select the blinded backtest cohort from the ClinGen export |
+| `node --env-file=.env.local --import tsx scripts/backtest/run-backtest.ts` | score the cohort with ClinVar masked (live APIs + xAI, under $1) |
+| `python3 -I scripts/backtest/analyze.py` | pre-registered AUROC, bootstrap CIs, ablations |
+| `node tests/distributed/bench.mjs full\|matrix\|full-crash\|full-crash-load\|crash\|permanent` | load and fault drills against the Docker lab |
+| `python3 -I tests/distributed/summarize.py portfolio/evidence` | mean ± 95% CI tables for PERFORMANCE.md |
+| `python3 portfolio/make_charts.py && python3 portfolio/build_portfolio.py` | regenerate charts and the PDF (matplotlib, ReportLab, Pillow) |
+| `scripts/aws/smoke-test.sh preflight` | local-only deployment checks (lint, arm64 image, non-root) |
 
 Backend test trigger (no UI): `GET /api/test-trigger?variant=rs879254403&context=hypercholesterolemia`.
 
@@ -202,7 +235,15 @@ lib/
   useEvidenceRun.ts            live Realtime reducer/subscription hook
   agent-trace.ts               friendly step checklist mapping
   sequence.ts                  VEP fragment → render-ready DNA context
-  store.ts                     KV / in-memory run + Watcher store
+  store.ts                     KV / in-memory run + Watcher store (atomic EVAL commits)
+  submit.ts                    run-ID ↔ payload binding, idempotent submission
+  http.ts, telemetry.ts        deadlines, jittered retries, CloudWatch EMF metrics
+scripts/
+  backtest/                    blinded ClinGen backtest: cohort, runner, analysis
+  aws/smoke-test.sh            budget-guarded deployment smoke test (not run)
+tests/distributed/             Docker lab: Nginx, N workers, Inngest, Redis, upstream simulator
+infra/ecs.yaml                 Fargate + ALB CloudFormation template
+portfolio/                     PDF, charts, presentation notes, captured evidence
 ```
 
 See `CLAUDE.md`, `docs/CONTRACT.md`, and `docs/DECISIONS.md` for the integration

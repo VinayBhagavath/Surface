@@ -33,6 +33,17 @@ aws cloudformation describe-stacks --stack-name surface-portfolio --query 'Stack
 
 Subnet parameters take comma-separated subnet IDs. Create an alias or CNAME for the certificate hostname to the AlbDns output. From the researcher network, confirm HTTPS /api/health returns 200 and both targets are healthy. Sync https://YOUR-HOST/api/inngest in the matching Inngest Cloud environment. Verify evidence-pipeline, vus-watcher and job-deadlines are registered. Upload the public VCF in the UI, verify the saved brief and watchlist, and check the CloudWatch dashboard. The seven-day EMF logs carry a hashed run ID as a log field. Use an isolated AWS account or region for this dashboard because Surface metrics use one namespace. The health probe reads Redis and shared-storage failure returns 503.
 
+## Smoke test
+
+`scripts/aws/smoke-test.sh` turns the checks above into one procedure. `preflight` is local only
+(cfn-lint, arm64 build, non-root UID). `budget` creates a monthly AWS cost budget with a 50% alert
+(default $10). `smoke` checks `/api/health` and two healthy ALB targets, submits the public KCNQ1
+allele, stops one ECS task mid-job, and records job completion and task-replacement time to JSON.
+`teardown` deletes the stack and ECR repository. `budget` and `teardown` refuse to run unless
+`SURFACE_CONFIRM_SPEND=yes`. Rough steady-state cost from published us-east-1 rates (verify before
+deploying): two 0.5 vCPU / 1 GiB ARM64 tasks ≈ $0.04/hour plus the ALB ≈ $0.023/hour before LCUs,
+so a two-hour smoke test is well under $1 of AWS before model usage. None of this has been run.
+
 ## Teardown
 
 Pause the Inngest schedule/app and remove its sync registration. Remove the demonstration DNS alias. Delete the dedicated CloudFormation stack and wait for deletion. Its service, ALB, log group and dashboard belong to that stack. Export any evidence required before deletion.
