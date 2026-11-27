@@ -1,0 +1,28 @@
+name: Verify Surface
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: docker compose -f tests/distributed/compose.yaml up -d rest
+      - name: Verify Redis readiness and publication invariants
+        run: |
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 \
+            -H 'Authorization: Bearer local-lab-only' -H 'Content-Type: application/json' \
+            -d '["PING"]' http://127.0.0.1:18079
+          SURFACE_TEST_REDIS=1 pnpm exec vitest run lib/store.test.ts
+      - run: docker build -t surface:ci .

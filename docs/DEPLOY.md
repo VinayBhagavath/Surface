@@ -1,7 +1,9 @@
 # Deploy (Vercel + Inngest Cloud)
 
-The app is a standard Next.js 14 build (`npm run build` passes). Genomics
+The app is a Next.js 16.2.9 build (`npm run build` passes). Genomics
 connectors run inside Inngest steps (Node runtime).
+
+For the prepared AWS deployment, see [ECS Fargate](ECS.md).
 
 ## 1. Environment variables
 
@@ -37,8 +39,8 @@ things — it will NOT work as-is without them:**
    into Vercel env vars (Production + Preview). Do **not** set `INNGEST_DEV` in prod.
 2. Deploy to Vercel, then in the Inngest dashboard **sync** the app URL
    `https://<your-app>.vercel.app/api/inngest` (or add the Vercel integration so
-   each deploy auto-syncs). After sync, Inngest shows 2 functions
-   (`evidence-pipeline`, `vus-watcher`).
+   each deploy auto-syncs). After sync, Inngest shows 3 functions
+   (`evidence-pipeline`, `vus-watcher`, `job-deadlines`).
 3. Add **Vercel KV / Upstash** (`KV_REST_API_URL` + `KV_REST_API_TOKEN`) — see §2.
    Without it the brief read path + Watcher snapshots break across serverless
    invocations.

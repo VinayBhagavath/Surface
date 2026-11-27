@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+.env*
+.aws
+.codex
+.claude
+.agents
+tmp
+portfolio
+fixtures
+coverage
+tests
+*.tsbuildinfo
+package-lock.json

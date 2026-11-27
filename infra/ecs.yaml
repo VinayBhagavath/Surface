@@ -1,0 +1,165 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Surface research prototype on Fargate with an HTTPS ALB and shared Redis REST
+Parameters:
+  Vpc: {Type: 'AWS::EC2::VPC::Id'}
+  PublicSubnets: {Type: 'List<AWS::EC2::Subnet::Id>', Description: Two public subnets in different AZs}
+  TaskSubnets: {Type: 'List<AWS::EC2::Subnet::Id>', Description: Private subnets with existing outbound HTTPS}
+  CertificateArn: {Type: String}
+  HostName: {Type: String, Description: DNS hostname covered by the certificate}
+  ResearcherCidr: {Type: String, Description: IPv4 CIDR permitted to access the portfolio UI}
+  Image: {Type: String, Description: Immutable ECR image URI with digest}
+  SecretArn: {Type: String, Description: Secrets Manager ARN containing the five JSON fields below}
+Resources:
+  Cluster:
+    Type: AWS::ECS::Cluster
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 7
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ecs-tasks.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns: [!Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy']
+      Policies:
+        - PolicyName: ReadSurfaceConfig
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref SecretArn
+  AlbSecurity:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      VpcId: !Ref Vpc
+      GroupDescription: HTTPS for researcher access and signed Inngest callbacks
+      SecurityGroupIngress: [{IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}]
+  TaskSecurity:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      VpcId: !Ref Vpc
+      GroupDescription: Only the ALB reaches the app
+      SecurityGroupIngress:
+        - {IpProtocol: tcp, FromPort: 3000, ToPort: 3000, SourceSecurityGroupId: !Ref AlbSecurity}
+  Alb:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      Type: application
+      Scheme: internet-facing
+      SecurityGroups: [!Ref AlbSecurity]
+      Subnets: !Ref PublicSubnets
+      LoadBalancerAttributes:
+        - {Key: idle_timeout.timeout_seconds, Value: '180'}
+  Target:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      Port: 3000
+      Protocol: HTTP
+      TargetType: ip
+      VpcId: !Ref Vpc
+      HealthCheckPath: /api/health
+      HealthCheckTimeoutSeconds: 10
+      HealthCheckIntervalSeconds: 30
+  Listener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 443
+      Protocol: HTTPS
+      Certificates: [{CertificateArn: !Ref CertificateArn}]
+      DefaultActions:
+        - Type: fixed-response
+          FixedResponseConfig: {StatusCode: '403', ContentType: text/plain, MessageBody: Restricted}
+  ResearcherRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref Listener
+      Priority: 20
+      Conditions:
+        - Field: source-ip
+          SourceIpConfig: {Values: [!Ref ResearcherCidr]}
+      Actions: [{Type: forward, TargetGroupArn: !Ref Target}]
+  InngestRule:
+    Type: AWS::ElasticLoadBalancingV2::ListenerRule
+    Properties:
+      ListenerArn: !Ref Listener
+      Priority: 10
+      Conditions:
+        - Field: path-pattern
+          PathPatternConfig: {Values: [/api/inngest]}
+      Actions: [{Type: forward, TargetGroupArn: !Ref Target}]
+  Task:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Cpu: '512'
+      Memory: '1024'
+      NetworkMode: awsvpc
+      RuntimePlatform: {CpuArchitecture: X86_64, OperatingSystemFamily: LINUX}
+      RequiresCompatibilities: [FARGATE]
+      ExecutionRoleArn: !GetAtt Role.Arn
+      ContainerDefinitions:
+        - Name: surface
+          Image: !Ref Image
+          Essential: true
+          PortMappings: [{ContainerPort: 3000}]
+          Environment:
+            - {Name: INNGEST_DEV, Value: '0'}
+            - {Name: INNGEST_SERVE_HOST, Value: !Sub 'https://${HostName}'}
+            - {Name: SURFACE_CONCURRENCY, Value: '5'}
+            - {Name: SURFACE_WATCH_CRON, Value: '0 4 * * *'}
+          Secrets:
+            - {Name: XAI_API_KEY, ValueFrom: !Sub '${SecretArn}:XAI_API_KEY::'}
+            - {Name: INNGEST_EVENT_KEY, ValueFrom: !Sub '${SecretArn}:INNGEST_EVENT_KEY::'}
+            - {Name: INNGEST_SIGNING_KEY, ValueFrom: !Sub '${SecretArn}:INNGEST_SIGNING_KEY::'}
+            - {Name: KV_REST_API_URL, ValueFrom: !Sub '${SecretArn}:KV_REST_API_URL::'}
+            - {Name: KV_REST_API_TOKEN, ValueFrom: !Sub '${SecretArn}:KV_REST_API_TOKEN::'}
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref Logs
+              awslogs-region: !Ref 'AWS::Region'
+              awslogs-stream-prefix: app
+  Service:
+    Type: AWS::ECS::Service
+    DependsOn: [ResearcherRule, InngestRule]
+    Properties:
+      Cluster: !Ref Cluster
+      DesiredCount: 2
+      LaunchType: FARGATE
+      PlatformVersion: '1.4.0'
+      TaskDefinition: !Ref Task
+      DeploymentConfiguration:
+        MaximumPercent: 150
+        MinimumHealthyPercent: 100
+        DeploymentCircuitBreaker: {Enable: true, Rollback: true}
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: DISABLED
+          SecurityGroups: [!Ref TaskSecurity]
+          Subnets: !Ref TaskSubnets
+      HealthCheckGracePeriodSeconds: 60
+      LoadBalancers: [{ContainerName: surface, ContainerPort: 3000, TargetGroupArn: !Ref Target}]
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: !Sub '${AWS::StackName}-research'
+      DashboardBody: !Sub |
+        {"widgets":[
+          {"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"Job transitions per minute","period":60,"stat":"Sum","metrics":[["Surface","Submitted"],[".","Committed"],[".","Failed"],[".","Expired"],[".","DuplicateSubmission"],[".","DuplicateCommit"]]}},
+          {"type":"metric","x":12,"y":0,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"End-to-end latency (ms)","period":300,"metrics":[["Surface","EndToEndMs",{"stat":"p50"}],[".",".",{"stat":"p95"}],[".",".",{"stat":"p99"}]]}},
+          {"type":"metric","x":0,"y":6,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"Waiting and running jobs","period":300,"stat":"Maximum","metrics":[["Surface","Pending"],[".","Active"]]}},
+          {"type":"metric","x":12,"y":6,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"External request failures and retries","period":60,"stat":"Sum","metrics":[["Surface","ApiFailure"],[".","ApiRetry"],[".","ApiTimeout"]]}},
+          {"type":"metric","x":0,"y":12,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"Worker CPU and memory (%)","metrics":[["AWS/ECS","CPUUtilization","ClusterName","${Cluster}","ServiceName","${Service.Name}"],[".","MemoryUtilization",".",".",".","."]]}},
+          {"type":"metric","x":12,"y":12,"width":12,"height":6,"properties":{"region":"${AWS::Region}","title":"Healthy targets","stat":"Minimum","metrics":[["AWS/ApplicationELB","HealthyHostCount","LoadBalancer","${Alb.LoadBalancerFullName}","TargetGroup","${Target.TargetGroupFullName}"]]}},
+          {"type":"metric","x":0,"y":18,"width":24,"height":6,"properties":{"region":"${AWS::Region}","title":"Stage latency by stage (ms)","metrics":[[{"expression":"SEARCH('{Surface,Stage} MetricName=StageMs', 'Average', 300)","id":"e1"}]]}}
+        ]}
+Outputs:
+  AlbDns: {Value: !GetAtt Alb.DNSName}
+  ServiceUrl: {Value: !Sub 'https://${HostName}'}
+  LogGroup: {Value: !Ref Logs}

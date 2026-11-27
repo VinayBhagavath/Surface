@@ -3,8 +3,7 @@
 // Watcher cadence. This is a CONFIG VALUE, not the logic — short for the demo so
 // the scheduled function visibly runs against the LIVE APIs on stage. In a real
 // deployment this would be daily/weekly. (See docs/WATCHER.md.)
-export const WATCH_CRON = "*/2 * * * *"; // every 2 minutes
-export const WATCH_CRON_HUMAN = "every 2 minutes";
+export const WATCH_CRON = process.env.SURFACE_WATCH_CRON || "*/2 * * * *";
 
 export const BRIEF_URL_BASE = "/brief";
 
