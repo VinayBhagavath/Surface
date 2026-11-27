@@ -33,7 +33,12 @@ async function send(data) {
 }
 const q = (a, quantile) =>
   a.length ? a.toSorted((x, y) => x - y)[Math.ceil(quantile * a.length) - 1] : null;
+// crash: false | "active" (kill once a job is active) | { after: n, restartMs } (kill one of
+// several replicas after n completions, restart it after restartMs to mimic task replacement).
 async function trial(replicas, concurrency, rate, traffic, seed, count, crash = false) {
+  // A fresh orchestrator per trial: the Inngest dev server keeps every run in memory and grew
+  // to 6.6 GiB / 500% CPU after ~3,000 runs, which would make later trials measure its history.
+  await docker([...compose, "rm", "-sf", "inngest"]);
   await docker([...compose, "up", "-d", "--scale", `worker=${replicas}`], {
     SURFACE_CONCURRENCY: String(concurrency),
   });
@@ -46,7 +51,7 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
       break;
     await sleep(500);
   }
-  await sleep(5500); // Inngest dev polls the registered config every five seconds
+  await sleep(10000); // fresh Inngest dev server starts, then syncs the app (polls every five seconds)
   const prefix = Date.now(),
     jobs = Array.from({ length: count }, (_, i) => ({
       runId: randomUUID(),
@@ -60,8 +65,10 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
     memoryMiB = [];
   let stopped = false,
     killTime,
+    restartTime,
     recoveredAt,
     samplesError;
+  const loadCrash = typeof crash === "object" && crash !== null;
   const workerIds = (await docker([...compose, "ps", "-q", "worker"])).split(/\s+/);
   const sampling = (async () => {
     while (!stopped) {
@@ -94,11 +101,19 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
     while (done.size < count && !stopped) {
       if (Date.now() - start > 420000) throw new Error("job deadline exceeded");
       const states = await redis(["MGET", ...jobs.map((j) => "vus:state:" + j.runId)]);
-      if (crash && !killTime && states.includes("active")) {
+      if (crash && !loadCrash && !killTime && states.includes("active")) {
         await sleep(400);
         killTime = Date.now();
         await docker(["kill", workerIds[0]]);
         await docker(["start", workerIds[0]]);
+      }
+      if (loadCrash && !killTime && done.size >= crash.after) {
+        killTime = Date.now();
+        await docker(["kill", workerIds[0]]);
+        setTimeout(() => {
+          restartTime = Date.now();
+          docker(["start", workerIds[0]]).catch(() => {});
+        }, crash.restartMs);
       }
       states.forEach((s, i) => {
         if ((s === "completed" || s === "failed") && !done.has(i)) {
@@ -118,7 +133,7 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
           sentAt.set(offset + i, Date.now());
           await send(job);
           submitted++;
-          if (i === 0 && !crash) await send(job);
+          if (i === 0 && (!crash || loadCrash)) await send(job);
         }),
       );
       if (traffic === "steady") await sleep(200);
@@ -127,6 +142,9 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
   } finally {
     stopped = true;
     await Promise.allSettled([monitor, sampling]);
+  }
+  if (loadCrash && !restartTime) {
+    await sleep(crash.restartMs);
   }
   const finish = Math.max(...Array.from(done.values(), (x) => x.at));
   const latencies = Array.from(done, ([i, result]) => result.at - sentAt.get(i));
@@ -169,13 +187,38 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
     queueP95Ms: q(values("QueueMs"), 0.95),
     retries: values("ApiRetry").length,
     commits: values("Committed").length,
+    duplicateCommits: values("DuplicateCommit").length,
     duplicateSubmissions: values("DuplicateSubmission").length,
     cpuSamples: cpu.length,
     meanCpuPercent: cpu.length ? cpu.reduce((a, b) => a + b, 0) / cpu.length : null,
     peakSampledMiB: memoryMiB.length ? Math.max(...memoryMiB) : null,
     sampleError: !!samplesError,
     killToCompletionMs: recoveredAt ? recoveredAt - killTime : null,
+    killAtMs: killTime ? killTime - start : null,
+    restartAtMs: restartTime ? restartTime - start : null,
+    image,
   };
+  // Per-job telemetry timeline (relative ms) for the operations chart.
+  const byJob = new Map();
+  for (const m of metrics) {
+    const row = byJob.get(m.job) ?? { queueMs: null, retries: 0, stages: [] };
+    if (typeof m.QueueMs === "number") row.queueMs = m.QueueMs;
+    if (typeof m.ApiRetry === "number") row.retries++;
+    if (typeof m.StageMs === "number")
+      row.stages.push({ stage: m.Stage, ms: m.StageMs, end: m._aws.Timestamp - start });
+    byJob.set(m.job, row);
+  }
+  timelines.push({
+    key: { replicas, concurrency, rate, traffic, seed, crash: !!crash },
+    killAtMs: result.killAtMs,
+    restartAtMs: result.restartAtMs,
+    jobs: jobs.map((j, i) => ({
+      sent: sentAt.get(i) - start,
+      done: done.get(i)?.at - start,
+      state: done.get(i)?.state,
+      ...(byJob.get(createHash("sha256").update(j.runId).digest("hex").slice(0, 24)) ?? {}),
+    })),
+  });
   if (mode.startsWith("full")) {
     const bundle = await redis([
       "MGET",
@@ -186,10 +229,34 @@ async function trial(replicas, concurrency, rate, traffic, seed, count, crash = 
   }
   console.log(JSON.stringify(result));
   const expected = rate === 98 ? 0 : count;
-  if (ok !== expected || result.commits !== expected) throw new Error("terminal or commit count mismatch");
+  // A worker killed between its Redis commit and its log flush records the replay as a
+  // DuplicateCommit, so the load drill checks Redis-visible results instead of log counts.
+  if (ok !== expected || (!loadCrash && result.commits !== expected))
+    throw new Error("terminal or commit count mismatch");
   return result;
 }
 const mode = process.argv[2] ?? "matrix";
+const timelines = [];
+const image = await docker(["image", "inspect", "surface:portfolio", "--format", "{{.Id}}"]).catch(() => null);
+const SEEDS = [7, 19, 31, 43, 57];
+// Block-randomized order: every seed runs all configurations, in a seed-specific order,
+// so drift on the host (thermal, caches, background work) spreads across configurations.
+function shuffled(list, seed) {
+  let a = seed >>> 0;
+  const rand = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
 const matrix = [
   [1, 5, 0, "burst"],
   [2, 5, 0, "burst"],
@@ -209,10 +276,13 @@ function scenariosFor(mode) {
       return [[1, 5, 98, "burst", 7, 1]];
     case "crash":
     case "full-crash":
-      return [[1, 5, 99, "burst", 7, 1, true]];
+      return SEEDS.map((seed) => [1, 5, 99, "burst", seed, 1, "active"]);
+    case "full-crash-load":
+      // Lose one of two replicas mid-burst; the replacement starts 10 s later.
+      return SEEDS.map((seed) => [2, 12, 0, "burst", seed, 100, { after: 30, restartMs: 10000 }]);
     case "matrix":
     case "full":
-      return [7, 19].flatMap(seed => matrix.map(s => [...s, seed, 100]));
+      return SEEDS.flatMap((seed) => shuffled(matrix, seed).map((s) => [...s, seed, 100]));
     default:
       throw new Error("Unknown benchmark mode");
   }
@@ -224,6 +294,7 @@ const results = [];
 for (const scenario of scenarios) {
   results.push(await trial(...scenario));
   writeFileSync(output + ".partial", results.map((row) => JSON.stringify(row)).join("\n") + "\n");
+  writeFileSync(output.replace(/\.jsonl$/, "") + ".timeline.json", JSON.stringify(timelines));
 }
 renameSync(output + ".partial", output);
 console.log(`Saved ${results.length} trials to ${output}`);

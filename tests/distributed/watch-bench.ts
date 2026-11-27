@@ -1,8 +1,10 @@
 // Run only against the fixed, disposable Compose fixture after the job matrix.
+// FLUSHDB clears lab database 0 (the benchmark database) before each size.
 import { writeFileSync } from "node:fs";
 import { listWatch, registerWatch } from "@/lib/store";
 process.env.KV_REST_API_URL = "http://127.0.0.1:18079";
 process.env.KV_REST_API_TOKEN = "local-lab-only";
+const SIZES = [250, 1000, 5000, 10000];
 async function command(args: string[]) {
   const r = await fetch("http://127.0.0.1:18079", {
     method: "POST",
@@ -20,36 +22,53 @@ async function baseline() {
   for (const id of ids) out.push(JSON.parse(await command(["GET", "vus:watch:" + id])));
   return out;
 }
-async function main() {
-  for (let i = 0; i < 200; i++)
-    await registerWatch({
-      runId: "scan-" + i,
-      variant: "synthetic",
-      geneSymbol: "TEST",
-      clinicalContext: "test",
-      registeredAt: "t0",
-      intervalCron: "0 4 * * *",
-      lastCheckedAt: null,
-      lastResult: null,
-      changeFound: false,
-    });
+async function measure(entries: number) {
+  await command(["FLUSHDB"]);
+  for (let i = 0; i < entries; i += 50)
+    await Promise.all(
+      Array.from({ length: Math.min(50, entries - i) }, (_, j) =>
+        registerWatch({
+          runId: "scan-" + (i + j),
+          variant: "synthetic",
+          geneSymbol: "TEST",
+          clinicalContext: "test",
+          registeredAt: "t0",
+          intervalCron: "0 4 * * *",
+          lastCheckedAt: null,
+          lastResult: null,
+          changeFound: false,
+        }),
+      ),
+    );
   const ids = (await listWatch()).map((e) => e.runId).sort();
+  if (ids.length !== entries) throw Error(`expected ${entries} rows, saw ${ids.length}`);
   await command(["SET", "lab:legacy-index", JSON.stringify(ids)]);
+  const pairs = entries <= 1000 ? 9 : 5;
   const trials = [];
-  for (let i = 0; i < 10; i++) {
+  // One warm-up pair, then paired trials that alternate execution order.
+  for (let i = 0; i <= pairs; i++) {
     for (const label of i % 2 ? ["v2", "v1"] : ["v1", "v2"]) {
       const start = performance.now();
-      const entries = await (label === "v1" ? baseline() : listWatch());
+      const rows = await (label === "v1" ? baseline() : listWatch());
       const ms = performance.now() - start;
-      if (JSON.stringify(entries.map((e) => e.runId).sort()) !== JSON.stringify(ids))
-        throw Error("Index mismatch");
+      if (JSON.stringify(rows.map((e) => e.runId).sort()) !== JSON.stringify(ids)) throw Error("Index mismatch");
       if (i > 0) trials.push({ label, ms });
     }
   }
-  writeFileSync(
-    "portfolio/evidence/watch-scan.json",
-    JSON.stringify({ entries: ids.length, trials }, null, 2) + "\n",
-  );
+  return {
+    entries,
+    restCommands: { v1: entries + 1, v2: 2 + Math.ceil(entries / 256) },
+    trials,
+  };
+}
+async function main() {
+  const sizes = [];
+  for (const n of SIZES) {
+    sizes.push(await measure(n));
+    console.log(`measured ${n}`);
+  }
+  await command(["FLUSHDB"]);
+  writeFileSync("portfolio/evidence/watch-scan.json", JSON.stringify({ sizes }, null, 2) + "\n");
 }
 main().catch((e) => {
   console.error(e);
