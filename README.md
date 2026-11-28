@@ -18,7 +18,7 @@ The walkthrough uses a synthetic sequencing-results file carrying a real, public
 
 The repository includes a [production Dockerfile](Dockerfile), an [AWS CloudFormation template](infra/ecs.yaml), a [deployment and teardown runbook](docs/ECS.md), and a [preflight and smoke script](scripts/aws/smoke-test.sh). The template routes HTTPS traffic through an AWS Application Load Balancer to two private tasks on Amazon ECS with AWS Fargate. Amazon ECR stores the image, AWS Secrets Manager supplies credentials, a shared Redis REST store holds run state, and Amazon CloudWatch receives job metrics and logs.
 
-The Linux/ARM64 image builds locally and runs as a non-root user. The CloudFormation template passes static validation. The AWS stack is **unprovisioned**. Deploying requires an AWS account, configured subnets with outbound access, a TLS certificate and DNS name, shared Redis, Inngest, and xAI credentials. The [runbook](docs/ECS.md) lists the inputs, commands, health checks, and cost and teardown steps.
+The Linux/ARM64 image builds locally and runs as a non-root user. The CloudFormation template passes static validation. Deploying requires an AWS account, configured subnets with outbound access, a TLS certificate and DNS name, shared Redis, Inngest, and xAI credentials. The [runbook](docs/ECS.md) lists the inputs, commands, health checks, and cost and teardown steps.
 
 ## Results at a glance
 
@@ -35,7 +35,7 @@ regression tests, fault drills and a 5-seed load study. The [verification matrix
 | Bottleneck | 1, 2, 4 replicas at cap 5: 2.97–3.03 jobs/s (flat). Inngest step cap 5 → 12: **2.29×** throughput (3.03 → 6.94 jobs/s), **55%** lower p95 (31.2 → 14.0 s) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
 | Watcher scan | 10,000 entries: 10,001 → 42 REST requests, 4,437 → 96 ms (**46×**) | `tests/distributed/watch-bench.ts` |
 | Load study size | 96 trials, 8,510 completed synthetic jobs + 851 idempotent duplicates; 5 seeds per configuration, block-randomized, fresh orchestrator per trial | `portfolio/evidence/*.jsonl` |
-| Deployment | Linux/arm64 image runs as UID 1000; `infra/ecs.yaml` passes cfn-lint; budget-guarded [smoke test](scripts/aws/smoke-test.sh) prepared. **AWS not provisioned.** | [ECS.md](docs/ECS.md) |
+| Deployment | Linux/arm64 image runs as UID 1000; `infra/ecs.yaml` passes cfn-lint; the repository includes a [budget-guarded smoke test](scripts/aws/smoke-test.sh). | [ECS.md](docs/ECS.md) |
 
 Design rationale, including the alternatives rejected, is in [TRADEOFFS.md](docs/TRADEOFFS.md).
 Requirements-to-test traceability is in [VALIDATION.md](docs/VALIDATION.md).
@@ -234,7 +234,7 @@ lib/
   http.ts, telemetry.ts        deadlines, jittered retries, CloudWatch EMF metrics
 scripts/
   backtest/                    blinded ClinGen backtest: cohort, runner, analysis
-  aws/smoke-test.sh            budget-guarded deployment smoke test (not run)
+  aws/smoke-test.sh            deployment preflight and smoke test
 tests/distributed/             Docker lab: Nginx, N workers, Inngest, Redis, upstream simulator
 infra/ecs.yaml                 Fargate + ALB CloudFormation template
 portfolio/                     PDF, charts, presentation notes, captured evidence

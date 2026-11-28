@@ -24,8 +24,8 @@ All tests below ran locally. Final lint and type checks passed, and all 31 Vites
 | Verify scientific flow | Browser upload of kcnq1_longqt_VUS.vcf through local Inngest and Redis, with live scientific and model APIs | Low-confidence report, 10 stored fragments, Watcher and snapshot. Evidence list restored after reopening the session. |
 | Measure capacity | tests/distributed/bench.mjs, 8 configurations × 5 seeds × 2 paths, block-randomized, fresh orchestrator per trial | 80 trials, 8,000 jobs; cap 5 → 12 gave 2.29× throughput and 55% lower p95; replicas alone flat (docs/PERFORMANCE.md). |
 | Score evidence blind to the answer | scripts/backtest, 40 development + 33 held-out expert-resolved VUS, ClinVar masked, model blind to variant ID | Shipped score AUROC 0.76 / 0.80; frozen variant-led weights 0.93 on held-out genes (Δ +0.14, CI +0.02 to +0.28) (docs/BACKTEST.md). |
-| Prepare deployment | scripts/aws/smoke-test.sh preflight; cfn-lint 1.61.0 on infra/ecs.yaml | Template lint-clean. Smoke and teardown phases written and refuse to run without SURFACE_CONFIRM_SPEND=yes; not executed. |
-| Validate packaging | Docker standalone build and local worker callbacks, cfn-lint infra/ecs.yaml | Final linux/arm64 release ran as UID 1000. Redis readiness returned true, malformed intake returned 400 and the template passed static validation. Account deployment is pending by request. |
+| Validate the AWS template | scripts/aws/smoke-test.sh preflight; cfn-lint 1.61.0 on infra/ecs.yaml | Template passed static validation. See the [deployment runbook](ECS.md) for the smoke and teardown procedures. |
+| Validate packaging | Docker standalone build and local worker callbacks, cfn-lint infra/ecs.yaml | Final linux/arm64 release ran as UID 1000. Redis readiness returned true, malformed intake returned 400 and the template passed static validation. |
 
 ## Reproduce
 

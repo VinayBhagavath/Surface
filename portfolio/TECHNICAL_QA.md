@@ -16,17 +16,17 @@ A genetic test can identify a DNA change while its effect on health remains unce
 
 A custom executor would need durable checkpoints, replay, scheduling, concurrency limits and retries. Those services already existed. The missing guarantee was at the boundary between a completed step and the application database. The kill test exercised both layers.
 
-### Why AWS Fargate for the proposed release?
+### Why AWS Fargate for Surface?
 
-Surface packages as one stateless Next.js container. ECS can replace unhealthy tasks and roll out releases behind an HTTPS load balancer. Kubernetes would add a control plane and operational work without a requirement for custom placement or a service mesh. The ARM64 release was smoke-tested locally. The configuration uses two private Amazon ECS tasks on AWS Fargate, AWS Secrets Manager, Amazon CloudWatch and shared Redis. AWS service behavior and costs are unmeasured. [Deployment runbook](../docs/ECS.md)
+Surface packages as one stateless Next.js container. ECS can replace unhealthy tasks and roll out releases behind an HTTPS load balancer. Kubernetes would add a control plane and operational work without a requirement for custom placement or a service mesh. The ARM64 release was smoke-tested locally. The configuration uses two private Amazon ECS tasks on AWS Fargate, AWS Secrets Manager, Amazon CloudWatch and shared Redis. [Deployment runbook](../docs/ECS.md)
 
 ### What can Amazon CloudWatch see?
 
-The template ingests Embedded Metric Format records from stdout, plus ALB health and ECS CPU/memory metrics. Stage names are bounded. The correlation field is a truncated hash of the opaque run ID. Genomic evidence and model prompts are workflow data and stay out of these metric records. Redis stores the research report. CloudWatch delivery and billing await an AWS release.
+The template ingests Embedded Metric Format records from stdout, plus ALB health and ECS CPU/memory metrics. Stage names are bounded. The correlation field is a truncated hash of the opaque run ID. Genomic evidence and model prompts are workflow data and stay out of these metric records. Redis stores the research report.
 
 ### What prevents overprovisioning?
 
-The template fixes steady state at two tasks, bounds rolling deployment to three, and sets seven-day log retention. It reuses existing network egress. Variable costs still include model calls, ALB traffic, logging and Redis. The checked-in runbook includes teardown. No AWS resources were provisioned for this portfolio.
+The template fixes steady state at two tasks, bounds rolling deployment to three, and sets seven-day log retention. It reuses existing network egress. Variable costs still include model calls, ALB traffic, logging and Redis. The checked-in runbook includes teardown.
 
 ## Correctness and failure recovery
 

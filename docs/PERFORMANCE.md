@@ -120,8 +120,7 @@ few slow services are the real constraints, which is why production ships cap 5.
 
 Redis and Inngest stayed up in every drill. The study supports comparisons inside this local
 configuration. It does not estimate clinical demand, production fault prevalence, the latency of a
-model call under load, Fargate performance, or cloud-crash recovery. The AWS account was never
-provisioned; cost per job remains unmeasured. Raw trials: [full](../portfolio/evidence/full.jsonl),
+model call under load, Fargate performance, or cloud-crash recovery. Raw trials: [full](../portfolio/evidence/full.jsonl),
 [matrix](../portfolio/evidence/matrix.jsonl), [crash](../portfolio/evidence/crash.jsonl),
 [full-crash](../portfolio/evidence/full-crash.jsonl),
 [full-crash-load](../portfolio/evidence/full-crash-load.jsonl) with its

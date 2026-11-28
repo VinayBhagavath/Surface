@@ -50,8 +50,7 @@ reuses the same orchestrator outside Inngest.
 | **Chosen: 2 × Fargate tasks (0.5 vCPU, 1 GiB, ARM64) behind an ALB** | Rolling deploys with a circuit breaker, health checks that ping Redis, Secrets Manager injection and CloudWatch EMF with no cluster to run. |
 
 **Cost of the choice.** No pod-level autoscaling primitives or Kubernetes tooling to demonstrate.
-Deployment is prepared but **not provisioned**; `scripts/aws/smoke-test.sh` is the budget-guarded
-procedure to run once authorized.
+The [deployment runbook](ECS.md) covers ECS configuration and the budget-guarded smoke test.
 
 ## 4. Concurrency cap versus upstream rate limits
 

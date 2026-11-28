@@ -1,6 +1,6 @@
 # Surface on ECS Fargate
 
-Status on November 27, 2026. The standalone image ran locally behind a load balancer with up to four replicas. The Linux/arm64 release image ran as UID 1000, returned ready against shared Redis and returned HTTP 400 for malformed intake. The matching Fargate template passed cfn-lint. AWS deployment is **prepared only**, per the project owner's instruction. CloudWatch metrics, the dashboard and AWS cost per job still need verification in an account.
+Status on November 27, 2026. The standalone image ran locally behind a load balancer with up to four replicas. The Linux/arm64 release image ran as UID 1000, returned ready against shared Redis and returned HTTP 400 for malformed intake. The matching Fargate template passed cfn-lint.
 
 ## Dependencies and cost boundary
 

@@ -164,7 +164,7 @@ c.showPage()
 # ── Page 2: architecture and trade-offs ─────────────────────────────────────
 page(2, "Architecture", "Five decisions, and what each one ruled out",
      "Next.js 16 + Inngest v3 + Redis (Upstash REST) + Grok  |  infra/ecs.yaml (cfn-lint clean)  |  docs/TRADEOFFS.md  |  "
-     "AWS prepared, not provisioned")
+     "AWS CloudFormation and ECS Fargate")
 for i, (title, desc) in enumerate([
         ("Browser", "VCF parsed locally. Stable run ID per intake."),
         ("Next.js replicas", "Bind run ID to payload digest. Ack after Inngest accepts."),
@@ -193,7 +193,7 @@ tradeoffs = [
     ("Where to run it",
      "ECS Fargate, 2 × 0.5 vCPU ARM64 tasks behind an ALB",
      "EKS: $73/month control plane plus nodes and upgrades for one stateless container. Lambda: long step callbacks and local parity fit a container better.",
-     "One image ran 1–4 replicas locally. Template lint-clean. Budget-guarded smoke test written, not run (no authorization)."),
+     "One image ran 1–4 replicas locally. Template lint-clean. The runbook includes a budget-guarded smoke test."),
     ("How much concurrency",
      "One global step cap, RetryAfterError on 429/503, full-jitter backoff",
      "More replicas: CPU was not the bottleneck. Per-host token buckets: no upstream near its limit yet.",

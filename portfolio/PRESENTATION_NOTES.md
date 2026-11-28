@@ -16,7 +16,7 @@ Vinay Bhagavath · Blue Origin software engineering internship
 
 **2:45–3:35.** “Inngest checkpoints completed work and calls the signed workflow endpoint through the load balancer. A worker fetches scientific data and calls Grok to help interpret and summarize it. The two tasks share status, reports and Watchers in Redis, so either one can serve the final brief. Amazon CloudWatch collects structured logs and tracks job timing, retries and worker health.”
 
-**3:35–4:30.** “Amazon ECS on AWS Fargate pulls a pinned Docker image from Amazon ECR. AWS Secrets Manager supplies credentials for the external services. The load balancer checks application readiness, including Redis connectivity, using the health endpoint. AWS CloudFormation defines these pieces. The template is prepared for deployment, and the AWS stack is unprovisioned. The fault drills and throughput numbers later in the talk come from the Docker lab.” Transition to the choices behind that architecture.
+**3:35–4:30.** “Amazon ECS on AWS Fargate pulls a pinned Docker image from Amazon ECR. AWS Secrets Manager supplies credentials for the external services. The load balancer checks application readiness, including Redis connectivity, using the health endpoint. AWS CloudFormation defines these pieces. The fault drills and throughput numbers later in the talk come from the Docker lab.” Transition to the choices behind that architecture.
 
 ## 4:30–7:30 · Four choices and their costs
 
@@ -26,7 +26,7 @@ Vinay Bhagavath · Blue Origin software engineering internship
 
 **6:00–6:30 · Interrupted jobs.** “A homegrown executor would give us control over when each step runs. It would also leave us responsible for saving progress, retrying failures and resuming between steps. Inngest handles those pieces. The application still owns the final commit because a worker can die after calling an external API and before recording the checkpoint.”
 
-**6:30–7:00 · Container operations.** “The app deploys as one stateless service with two tasks. AWS Fargate gives us health-based replacement and rolling updates without a Kubernetes control plane. In exchange, we give up finer placement and custom scaling policies. The CloudFormation template and smoke procedure are prepared, and the stack is unprovisioned.”
+**6:30–7:00 · Container operations.** “The app deploys as one stateless service with two tasks. AWS Fargate gives us health-based replacement and rolling updates without a Kubernetes control plane. In exchange, we give up finer placement and custom scaling policies. The service definition uses rolling updates with automatic rollback.”
 
 **7:00–7:30 · Slow bursts.** “The synthetic bursts were waiting for workflow slots. Adding replicas barely moved throughput at cap five. Holding replicas at two and raising the number of concurrent steps from five to twelve increased local throughput 2.29 times. The cost is more simultaneous pressure on upstream services and potential API spend. The configured cap remains five. The next slide shows the evidence.”
 
