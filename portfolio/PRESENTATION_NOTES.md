@@ -1,81 +1,53 @@
-# Surface | 10-minute presentation
+# Surface | 10-minute panel talk
 
-Vinay Bhagavath · Blue Origin Software Development Engineer internship portfolio. One page of the
-PDF per section; every number below is in `portfolio/evidence` and the docs it cites.
+Vinay Bhagavath · Blue Origin software engineering internship
 
-## 0:00–2:45 · Page 1: does the score point the right way?
+## 0:00–2:00 · Why we built Surface
 
-**0:00–0:30 · Problem.** A VUS is a DNA change nobody can yet call harmful or harmless. Surface
-gathers human predictors, gene constraint, mouse knockout data and literature into one scored brief.
-A score like that is only useful if it points the right way *before* experts decide.
+**0:00–0:40.** “Think of the test as reading DNA letters and comparing them with a standard human sequence. At one position the reference might have a C, and a person’s sample might have a T. That difference is called a variant. Many differences are harmless, and for some there isn’t enough evidence to say. Surface started during a two-person Autonomous Healthcare Hackathon project to help researchers investigate those uncertain results.”
 
-**0:30–1:20 · The test.** ClinGen expert panels publish dated decisions. I took variants that were
-uncertain or conflicting in ClinVar before a panel ruled, masked ClinVar, and ran the real pipeline.
-The leakage risk is the LLM remembering the answer, so I checked: the model calls that feed the
-score get the gene, scores and phenotypes, never the variant ID. Protocol, cohort and any change to
-it were committed to git *before* scoring. Total model cost $2.15.
+**0:40–1:25.** “Here’s an example from the running app. At this spot in a gene tied to heart rhythm, the test result gave us a T where the reference has a C. Surface looked up the exact variant, collected scientific evidence and drafted a brief for expert review. In this case the evidence was limited, and the variant is still classified as uncertain. Surface can keep checking for new findings after the brief is saved.”
 
-**1:20–2:15 · What it found.** Point at the layer chart. The shipped score reached 0.76 AUROC: better
-than chance, worse than its own predictor layer. Gene constraint was *anti*-predictive, 0.31 and
-0.34. Every variant here is already in a disease gene, so gene-level evidence can't separate them,
-and it had 60% of the weight. I froze a variant-led weighting after the development set and tested
-it once on 33 variants in genes the development set never saw: 0.80 → 0.93, paired 95% CI for the
-gain +0.02 to +0.28. The mechanism gate, the idea the original project was built on, was the one
-gene-level piece that helped in both sets.
+**1:25–2:00.** “I built the research engine, including the connectors, step-by-step evidence pipeline, scoring and Watcher. It was a team prototype. I used AI coding assistants in the follow-on reliability work and experiments. The report on screen took about two minutes, which shaped how we ran the work.”
 
-**2:15–2:45 · Honesty.** Re-weighted, Surface matches AlphaMissense and REVEL; it does not beat them.
-The pre-registered SGCA case was a miss: it scored low, and the panel called it likely pathogenic.
-KCNQ1 shows the other side: still a VUS, Surface held it low and named the assay that would change it.
+## 2:00–4:30 · How one request runs
 
-## 2:45–4:45 · Page 2: five decisions and what they ruled out
+**2:00–2:45.** “Follow the top row of the AWS architecture. The researcher uploads a variant through the React page. The AWS Application Load Balancer forwards requests from an approved network to either of two Next.js tasks in private subnets. The server reserves a run ID in shared Redis and acknowledges after Inngest accepts the job. The browser retrieves progress and the saved brief through the same path.”
 
-**2:45–3:15 · One job, left to right.** Browser keeps a stable run ID. Next.js binds it to a payload
-digest and acknowledges only after Inngest accepts the event. Inngest checkpoints each step. Redis
-holds the report, snapshot, Watcher row and terminal state.
+**2:45–3:35.** “Inngest checkpoints completed work and calls the signed workflow endpoint through the load balancer. A worker fetches scientific data and calls Grok to help interpret and summarize it. The two tasks share status, reports and Watchers in Redis, so either one can serve the final brief. Amazon CloudWatch collects structured logs and tracks job timing, retries and worker health.”
 
-**3:15–4:25 · Walk the table.** For each row: the alternative, why it lost, and the measurement.
-- Redis script vs locks: a mutex is per process; a lease needs TTLs and fencing and fails on a long
-  GC pause; WATCH/MULTI needs connection affinity that the REST interface doesn't have.
-- Inngest vs a queue: a queue gives delivery, not step memoization, so a crash would re-run paid
-  model calls. Its steps are at-least-once, which is why the commit guard lives in Redis.
-- Fargate vs EKS: one stateless container doesn't justify a control plane. Prepared, not provisioned.
-- Concurrency: covered on page 4.
-- Watcher scan: N + 1 round trips became ⌈N/256⌉ + 2.
+**3:35–4:30.** “Amazon ECS on AWS Fargate pulls a pinned Docker image from Amazon ECR. AWS Secrets Manager supplies credentials for the external services. The load balancer checks application readiness, including Redis connectivity, using the health endpoint. AWS CloudFormation defines these pieces. The template is prepared for deployment, and the AWS stack is unprovisioned. The fault drills and throughput numbers later in the talk come from the Docker lab.” Transition to the choices behind that architecture.
 
-**4:25–4:45 · Attribution.** Two-person prototype; my commits built the research engine, literature,
-voice and result view. The extension was built with AI coding assistants under my direction. I can
-explain every mechanism on the next two pages at the implementation level.
+## 4:30–7:30 · Four choices and their costs
 
-## 4:45–7:15 · Page 3: a Watcher vanished between two writes
+**4:30–5:30 · Shared writes.** “A Watcher is a recurring check for new evidence. The scheduled job reads a shared index to find the variants it should revisit. Follow the left-hand arrows. Both workers read the same empty list, A writes its copy, then B overwrites it with a copy containing only B. The first Watcher’s row can still exist, but the scan can’t find it. The simultaneous-registration test kept one of 32 IDs before the fix. On the right, each worker adds just its own ID. Redis serializes the adds and all 32 survived in the same test.”
 
-**4:45–5:30 · The bug.** Two workers read the empty index, each appends its own ID, each writes the
-whole array. Both calls succeed. The last write wins and the first Watcher is never re-checked. The
-row still exists, so nothing looks wrong. 32 same-turn registrations: 1 survived.
+**5:30–6:00 · What the storage decision costs.** “An application lock only covers one process. A distributed lease needs expiry and ownership rules. Redis already owns the keys, so we use an atomic add for the index and a guarded script to publish the brief and Watcher together. A lost reply can trigger a retry, which finds the original committed result. The trade-off is more logic at the database boundary. We test the key types before writes, concurrent updates and the lost reply. A Redis script doesn’t roll back commands it already ran.”
 
-**5:30–6:10 · The fix.** SADD makes membership a set operation. The result commit is one Lua script:
-if the output key exists, do nothing; otherwise write output, snapshot, Watcher, index and state.
-Redis runs a script to completion, so no other client sees half a commit. Scripts do not roll back on
-a runtime error, so the script checks key types before its first write.
+**6:00–6:30 · Interrupted jobs.** “A homegrown executor would give us control over when each step runs. It would also leave us responsible for saving progress, retrying failures and resuming between steps. Inngest handles those pieces. The application still owns the final commit because a worker can die after calling an external API and before recording the checkpoint.”
 
-**6:10–7:15 · The drills.** Kill the only worker mid-job: 5.5 s median from kill to a visible result, five times out of five. Kill one of two replicas mid-burst,
-replacement after 10 s: 500 of 500 jobs completed across five drills, every report bundle verified in Redis, zero duplicate commits, p95 15.3 s against 14.0 s with no failure. Read the chart: completions dip at the kill and recover on the
-surviving replica before the replacement is up; in-flight jobs drain. A permanent HTTP 400 fails
-loudly with zero commits.
+**6:30–7:00 · Container operations.** “The app deploys as one stateless service with two tasks. AWS Fargate gives us health-based replacement and rolling updates without a Kubernetes control plane. In exchange, we give up finer placement and custom scaling policies. The CloudFormation template and smoke procedure are prepared, and the stack is unprovisioned.”
 
-## 7:15–10:00 · Page 4: the bottleneck was a number
+**7:00–7:30 · Slow bursts.** “The synthetic bursts were waiting for workflow slots. Adding replicas barely moved throughput at cap five. Holding replicas at two and raising the number of concurrent steps from five to twelve increased local throughput 2.29 times. The cost is more simultaneous pressure on upstream services and potential API spend. The configured cap remains five. The next slide shows the evidence.”
 
-**7:15–8:00 · Method.** 5 seeds per configuration, block-randomized order, and a fresh orchestrator
-per trial. That last one came from a finding: the Inngest dev server kept every run in memory and
-grew to 6.6 GiB and 500% CPU after ~3,000 runs, so later trials were measuring its history. I threw
-away that campaign and reran. 96 trials, 8,510 completed jobs plus 851 deliberate duplicate submissions.
+## 7:30–10:00 · What we verified
 
-**8:00–8:50 · Throughput.** One, two and four replicas at cap 5 all landed at 2.97 to 3.03 jobs/s.
-Adding machines did nothing. Raising the step cap to 12 on the same two replicas: 6.94 jobs/s, 2.29×, and p95 down 55% from 31.2 to 14.0 s. Queue p95 went from 29 s to 0.4 s, which says the wait was in the scheduler, not the CPU.
+**7:30–8:25.** “On the chart, one, two and four workers all delivered about three jobs a second at a cap of five. Keep two workers and increase the cap to 12, and throughput reaches 6.94 jobs a second. That’s 2.29 times the throughput, with the slower end of latency down from 31.2 to 14.0 seconds at the 95th percentile. These are synthetic bursts running the full workflow in Docker. Each bar uses five trials. The broader study completed 8,510 jobs across 96 trials. We used a fresh Inngest instance for each trial after finding that retained history was biasing longer campaigns.”
 
-**8:50–9:30 · Why production still ships cap 5.** The lab's upstreams answer in 15 ms. The live
-chart shows real ones take seconds; across 74 real jobs scoring took ~30 s, and a full brief took
-116 s. By Little's law, cap 12 is about 0.1–0.4 live jobs/s. The binding constraint is model spend and slow public APIs, so raising the cap
-is a budget decision, not a CPU one.
+**8:25–9:00.** “For correctness, I ran the registration race again and kept all 32 entries. In five bursts where I killed one of two replicas, all 500 jobs finished and none committed twice. Redis and Inngest remained available. In a separate drill with only one worker, median recovery was 5.52 seconds over five trials. The automated suite had 31 passing tests.”
 
-**9:30–10:00 · Watcher scan and close.** The Watcher scan did one GET per entry. Batching cut 10,000 entries from 10,001 requests to 42 and from 4.4 s to 96 ms. Next steps: adopt the variant-led weights after
-review, a larger backtest, and a budgeted Fargate smoke test with the script that is already written.
+**9:00–10:00.** “Here’s a different case where we could check Surface against a known answer. A test already found a T where the standard sequence has an A, in a gene that helps heart muscle contract. The labs could see the letter but initially had too little evidence to link it to disease. We can study people who carry a variant, but deliberately turning off a heart-muscle gene in people would be unsafe. The mouse study did turn that gene off, and the mice died before weaning. Surface recognized that switching a gene off tests something different from changing one letter. It cut the mouse score by 90% and still flagged high research confidence based mainly on human-side evidence. AlphaMissense and REVEL both predicted a damaging effect. In that retrospective run we hid the expert classification. Surface’s result agreed with the panel’s likely disease-causing assessment. The engineering contribution is the rule that checks whether an experiment applies before the system weighs its result.”
+
+## If the panel jumps ahead
+
+Public interview accounts describe project walkthroughs with engineering follow-up, sometimes interrupting the planned presentation. Use your invitation’s timing. If they ask for the project in one sentence, say “I built the research engine that turns uncertain DNA test results into a reviewable evidence brief, then tested how it behaves when workers fail and jobs pile up.” For a design follow-up, start with your decision and measured result, then explain the alternative and its cost. For a research follow-up, have the ACTC1 input, mouse weighting and independent expert label ready. [Avionics internship discussion](https://www.reddit.com/r/EngineeringStudents/comments/1xm3fg2/blue_origin_avionics_software_internship/) · [Software engineer candidate account](https://www.interviewquery.com/guides/blue-origin-software-engineer/experiences/4587)
+
+## Backup details and sources
+
+- **What the comparator means.** A human reference sequence is a standard for comparison across studies. A difference from it can be harmless, harmful or uncertain. [NHGRI reference sequence definition](https://www.genome.gov/genetics-glossary/Human-Genome-Reference-Sequence) · [MedlinePlus on interpreting genetic tests](https://www.medlineplus.gov/genetics/understanding/testing/interpretingresults/)
+- **Live example.** The screenshot is the KCNQ1 p.Ala194Val browser run. The stored report was low research confidence and took 116.034 seconds from ingestion to final workflow metric. The clinical classification remains uncertain. The backtest example below is a different allele and was evaluated in the scoring harness. [Live case and recorded evidence](../docs/CASE_STUDY.md)
+- **Retrospective example.** ACTC1 p.Ile284Phe, ClinVar 45191. An early lab evaluated the variant as uncertain in 2014 and cited limited precedent and inconclusive predictions. An expert panel approved likely pathogenic for hypertrophic cardiomyopathy on November 13, 2025 after considering case enrichment, affected relatives, rarity and computational evidence. Surface recorded high confidence (0.682), with AlphaMissense 0.9806 and REVEL 0.924. The mouse phenotyping database reports complete preweaning lethality for mice with two copies of the knockout allele. Surface applied a 0.10 compatibility multiplier and recorded a gated mouse evidence score of 0.09. The population frequency field in Surface’s recorded predictor response was missing. The expert decision and the Surface score came from different evidence sets with some shared predictors. [ClinVar submissions](https://www.ncbi.nlm.nih.gov/clinvar/variation/45191/) · [ClinGen expert evidence](https://erepo.clinicalgenome.org/evrepo/ui/classification/92989cc9-1b37-431b-88dc-403615912054?version=1.0) · [Mouse phenotype data](https://www.mousephenotype.org/data/genes/MGI%3A87905) · [Recorded held-out runs](evidence/backtest/heldout-runs.jsonl)
+- **Backtest limitations.** There were 40 development variants and 33 held-out variants in different genes. The paired 95% interval for the held-out gain was +0.02 to +0.28. AlphaMissense and REVEL had higher point estimates than the experimental Surface weights. The preregistered SGCA example was a miss. Contemporary data and predictor training can overlap with expert labels, so the pilot cannot establish prospective accuracy or clinical calibration. [Protocol and full results](../docs/BACKTEST.md)
+- **Extra performance evidence.** Batching reduced the 10,000-entry Watcher scan from 10,001 requests to 42 and from 4.44 seconds to 96 ms median (46×). The full-path single-worker drill recovered in 5.52 seconds median. The live brief used real upstreams, which can take seconds per call, so the synthetic throughput cannot estimate live capacity or costs. [Performance measurements](../docs/PERFORMANCE.md) · [Verification matrix](../docs/VALIDATION.md)
+
+- **Slide illustrations.** The human and mouse icons are from [OpenMoji](https://openmoji.org/) and licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

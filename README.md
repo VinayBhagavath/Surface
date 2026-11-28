@@ -1,40 +1,37 @@
-# VUS Resolver
+# Surface
 
-Turn a genetic **variant of uncertain significance** into a live,
-confidence-scored evidence review — in plain language a patient can follow, and
-in a printable Doctor Brief for research review.
+Surface investigates DNA variants whose health effects are uncertain. Upload an existing sequencing-results file and choose a variant. Surface gathers evidence from scientific databases and literature, checks whether animal studies model the same kind of biological change, and produces a research brief. A scheduled Watcher checks for new findings.
 
-A user uploads their sequencing file (VCF). Every variant is annotated to its
-gene + consequence with live Ensembl VEP; the user picks the one to investigate.
-A durable Inngest pipeline then gathers **real** human and cross-species evidence
-from public genomics APIs, gates it by disease mechanism, scores it with a
-deterministic layered-confidence model, and lets Grok write the final
-plain-language summary and Doctor Brief. As it works, the agent narrates each
-step — and can **speak those thoughts aloud in the Grok voice**.
+**[Read the four-page engineering portfolio](portfolio/Surface_Portfolio.pdf)** · [Download the editable PowerPoint](portfolio/Surface_Portfolio.pptx) · [Try the public sample locally](#running-locally) · [Deploy to AWS](#aws-deployment)
 
-> **Hard rule: nothing is faked.** There are no demo replays, no canned audio,
-> and no deterministic/local fallbacks in the live path. A genuinely empty API
-> result renders as `found: false` — it is never swapped for stand-in data. If a
-> live model call can't complete, the run fails honestly. Reference *tables*
-> (ACMG criteria, the curated gene→mechanism table, HPO maps) are scientific
-> constants, not fallbacks; genes missing from the table are researched live via
-> Grok Live Search.
+## See Surface in action
 
----
+The walkthrough uses a synthetic sequencing-results file carrying a real, public KCNQ1 variant. The scientific sources and model calls run live. The brief shown here found limited evidence, and the variant’s clinical significance remains uncertain. [Live case and source records](docs/CASE_STUDY.md) · [Sample file](public/samples/kcnq1_longqt_VUS.vcf)
+
+![Animated screen capture of the DNA loading sequence during a live KCNQ1 investigation](docs/images/dna-decode.gif)
+
+| Inspect the evidence | Read the Doctor Brief |
+| --- | --- |
+| ![Surface showing the scientific evidence collected for the KCNQ1 sample](docs/images/evidence-session.webp) | ![Surface Doctor Brief explaining the exact variant and its research confidence](docs/images/doctor-brief.webp) |
+
+## AWS deployment
+
+The repository includes a [production Dockerfile](Dockerfile), an [AWS CloudFormation template](infra/ecs.yaml), a [deployment and teardown runbook](docs/ECS.md), and a [preflight and smoke script](scripts/aws/smoke-test.sh). The template routes HTTPS traffic through an AWS Application Load Balancer to two private tasks on Amazon ECS with AWS Fargate. Amazon ECR stores the image, AWS Secrets Manager supplies credentials, a shared Redis REST store holds run state, and Amazon CloudWatch receives job metrics and logs.
+
+The Linux/ARM64 image builds locally and runs as a non-root user. The CloudFormation template passes static validation. The AWS stack is **unprovisioned**. Deploying requires an AWS account, configured subnets with outbound access, a TLS certificate and DNS name, shared Redis, Inngest, and xAI credentials. The [runbook](docs/ECS.md) lists the inputs, commands, health checks, and cost and teardown steps.
 
 ## Results at a glance
 
 Surface began as a two-person hackathon prototype. This repository extends it into a
 measured system: a label-blinded scientific backtest, distributed-correctness fixes with
-regression tests, fault drills and a 5-seed load study. The four-page
-[technical portfolio](portfolio/Surface_Portfolio.pdf) summarizes it.
+regression tests, fault drills and a 5-seed load study. The [verification matrix](docs/VALIDATION.md) links the results to their tests.
 
 | Area | Measured result | Evidence |
 |---|---|---|
-| Scientific backtest | 73 VUS later resolved by ClinGen expert panels, ClinVar masked, model blind to variant ID: shipped score AUROC 0.76 / 0.80 (dev / held-out genes). Diagnosed an anti-predictive gene-constraint layer (0.31 / 0.34); a variant-led weighting frozen after dev reached **0.93** on held-out genes (paired Δ +0.14, 95% CI +0.02 to +0.28). Matches, does not beat, AlphaMissense/REVEL | [BACKTEST.md](docs/BACKTEST.md) |
+| Scientific backtest | 73 VUS later resolved by ClinGen expert panels, ClinVar masked, model blind to variant ID: shipped score AUROC 0.76 / 0.80 (dev / held-out genes). Diagnosed an anti-predictive gene-constraint layer (0.31 / 0.34); a variant-led weighting frozen after dev reached **0.93** on held-out genes (paired Δ +0.14, 95% CI +0.02 to +0.28). AlphaMissense and REVEL had higher held-out point estimates | [BACKTEST.md](docs/BACKTEST.md) |
 | Lost-update race | 32 same-turn Watcher registrations: 1 retained before, 32 after (Redis `SADD` + `EVAL`) | `lib/store.test.ts` |
 | Exactly one report per run | 12 racing commits → 1 winner; a dropped Redis reply replays without overwriting | `lib/store.test.ts` (Redis integration) |
-| Crash recovery | Worker killed mid-job: visible result in 5.5 s median (n=5). One of two replicas killed mid-burst: **500/500** jobs completed, 0 duplicate commits (n=5) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
+| Crash recovery | Worker killed mid-job: visible result in 5.52 s median (five single-worker trials). One of two replicas killed mid-burst: **500/500** jobs completed, 0 duplicate commits (n=5) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
 | Bottleneck | 1, 2, 4 replicas at cap 5: 2.97–3.03 jobs/s (flat). Inngest step cap 5 → 12: **2.29×** throughput (3.03 → 6.94 jobs/s), **55%** lower p95 (31.2 → 14.0 s) | [PERFORMANCE.md](docs/PERFORMANCE.md) |
 | Watcher scan | 10,000 entries: 10,001 → 42 REST requests, 4,437 → 96 ms (**46×**) | `tests/distributed/watch-bench.ts` |
 | Load study size | 96 trials, 8,510 completed synthetic jobs + 851 idempotent duplicates; 5 seeds per configuration, block-randomized, fresh orchestrator per trial | `portfolio/evidence/*.jsonl` |
@@ -155,10 +152,7 @@ pnpm dev
 pnpm inngest
 ```
 
-Open `http://localhost:3000`. Set `XAI_API_KEY` in `.env.local` (see
-`.env.example`). Without it the app fails honestly instead of fabricating
-results; the voice layer simply stays silent. Without KV, dev uses an in-memory
-store.
+Set `XAI_API_KEY` in `.env.local` before starting (see [example environment](.env.example)). Open [localhost:3000](http://localhost:3000), upload the [public KCNQ1 sample](public/samples/kcnq1_longqt_VUS.vcf), and select **Long-QT syndrome**. The result uses live public APIs and incurs normal model usage. Development uses an in-memory store when shared Redis is absent.
 
 ---
 
@@ -194,11 +188,11 @@ column are historical demo observations; KCNQ1 is the verified live case.
 | `pnpm connectors` | live public-connector smoke tests |
 | `pnpm capture <id>` | run the real pipeline locally (dev/debug tooling) |
 | `python3 -I scripts/backtest/build_cohort.py <erepo.tabbed.txt>` | select the blinded backtest cohort from the ClinGen export |
-| `node --env-file=.env.local --import tsx scripts/backtest/run-backtest.ts` | score the cohort with ClinVar masked (live APIs + xAI, under $1) |
+| `node --env-file=.env.local --import tsx scripts/backtest/run-backtest.ts` | score the cohort with ClinVar masked using live APIs and xAI |
 | `python3 -I scripts/backtest/analyze.py` | pre-registered AUROC, bootstrap CIs, ablations |
 | `node tests/distributed/bench.mjs full\|matrix\|full-crash\|full-crash-load\|crash\|permanent` | load and fault drills against the Docker lab |
 | `python3 -I tests/distributed/summarize.py portfolio/evidence` | mean ± 95% CI tables for PERFORMANCE.md |
-| `python3 portfolio/make_charts.py && python3 portfolio/build_portfolio.py` | regenerate charts and the PDF (matplotlib, ReportLab, Pillow) |
+| `python3 portfolio/make_charts.py` | regenerate detailed reference charts from archived results (matplotlib) |
 | `scripts/aws/smoke-test.sh preflight` | local-only deployment checks (lint, arm64 image, non-root) |
 
 Backend test trigger (no UI): `GET /api/test-trigger?variant=rs879254403&context=hypercholesterolemia`.

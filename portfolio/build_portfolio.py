@@ -1,4 +1,6 @@
-"""Regenerate the four-page PDF from captured evidence (ReportLab, Pillow).
+"""Regenerate the detailed technical reference from captured evidence.
+
+The panel portfolio is maintained in Surface_Portfolio.pptx.
 
 python3 portfolio/make_charts.py && python3 portfolio/build_portfolio.py
 Every number on the pages is read from portfolio/evidence or computed from it here.
@@ -17,7 +19,7 @@ from reportlab.platypus import Paragraph
 ROOT = Path(__file__).resolve().parent
 E, C = ROOT / "evidence", ROOT / "charts"
 W, H = 960, 600
-c = Canvas(str(ROOT / "Surface_Portfolio.pdf"), pagesize=(W, H), pageCompression=1)
+c = Canvas(str(ROOT / "Surface_Technical_Reference.pdf"), pagesize=(W, H), pageCompression=1)
 c.setTitle("Surface | Variant evidence and distributed execution")
 c.setAuthor("Vinay Bhagavath")
 ink, sub, teal, pale, paper, line = "#122C34", "#405A62", "#007365", "#E1F2EC", "#FAFBF8", "#C5D6D3"
@@ -280,4 +282,4 @@ body(36, 530, 888,
      9.5, 12.5, ink)
 c.showPage()
 c.save()
-print("wrote", ROOT / "Surface_Portfolio.pdf")
+print("wrote", ROOT / "Surface_Technical_Reference.pdf")

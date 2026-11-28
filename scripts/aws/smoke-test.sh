@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Budget-guarded smoke test for the Fargate deployment in docs/ECS.md.
-# NOT RUN for the portfolio: AWS provisioning has not been authorized. Nothing here creates
-# resources unless you pass the `deploy` phase AND set SURFACE_CONFIRM_SPEND=yes.
+# The preflight is local. The budget, smoke and teardown phases act on an AWS
+# account and require SURFACE_CONFIRM_SPEND=yes. The runbook provisions the stack.
 #
 #   scripts/aws/smoke-test.sh preflight   # local only: tools, template lint, image architecture
 #   scripts/aws/smoke-test.sh budget      # creates a monthly cost budget + alert (needs confirmation)
@@ -41,7 +41,7 @@ budget)
   echo "budget $STACK: \$$BUDGET_USD/month, alert at 50%"
   ;;
 smoke)
-  need aws; need jq; need curl
+  need aws; need jq; need curl; confirm
   : "${SURFACE_HOST:?set SURFACE_HOST to the certificate hostname}"
   base="https://$SURFACE_HOST"
   t0=$(date +%s)
